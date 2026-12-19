@@ -55,6 +55,94 @@ processor?.addEventListener('pointerenter', event => {
   processor.getBoundingClientRect();
   processor.classList.add('pulsing');
 });
+
+const byte = document.getElementById('byte');
+if (byte) {
+  const switches = byte.querySelector('.switches');
+  const result = byte.querySelector('.byte-result');
+  const unlock = byte.querySelector('.unlock');
+  const goal = 'V'.charCodeAt(0);
+  let value = 0;
+  function updateByte() {
+    byte.querySelector('#decimal').textContent = value;
+    const printable = value > 32 && value < 127;
+    byte.querySelector('#ascii').textContent = printable ? String.fromCharCode(value)
+      : value === 0 ? 'NUL' : value === 32 ? 'Space' : value < 128 ? 'Ctrl' : 'N/A';
+    unlock.hidden = value !== goal;
+    if (!unlock.hidden) {
+      // The direct link still works if storage is blocked.
+      try { sessionStorage.setItem('infinity','unlocked'); } catch {}
+    }
+    result.textContent = value === goal ? 'V for Vikashh. You unlocked a fourth shape!'
+      : value > goal ? 'Over by ' + (value-goal) + '.' : (goal-value) + ' to go.';
+  }
+  for (let bit=128; bit>=1; bit/=2) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-pressed','false');
+    button.setAttribute('aria-label','Bit worth ' + bit);
+    button.innerHTML = '<span>0</span>' + bit;
+    button.addEventListener('click', () => {
+      value ^= bit;
+      button.setAttribute('aria-pressed',String(Boolean(value & bit)));
+      button.firstElementChild.textContent = value & bit ? '1' : '0';
+      updateByte();
+    });
+    switches.append(button);
+  }
+  updateByte();
+  document.querySelector('.chip').addEventListener('click', () => {
+    byte.showModal();
+    switches.firstElementChild.focus();
+  });
+}
+
+const airmail = document.querySelector('.airmail');
+if (airmail) {
+  const plane = airmail.querySelector('.plane');
+  const route = airmail.querySelector('#route');
+  const trail = airmail.querySelector('#trail use');
+  const stamp = airmail.querySelector('.postmark g');
+  const status = document.getElementById('flight-status');
+  const length = route.getTotalLength();
+  trail.style.strokeDasharray = length;
+  let frame;
+  function fly() {
+    const start = performance.now();
+    const duration = 2700;
+    cancelAnimationFrame(frame);
+    airmail.classList.add('loopback');
+    airmail.title = 'Reset plane';
+    airmail.setAttribute('aria-label','Reset paper plane');
+    status.textContent = '';
+    function tick(now) {
+      const t = motion.matches ? 1 : Math.min(1,Math.max(0,(now-start)/duration));
+      const shrink = Math.min(1,t/.16);
+      const scale = 1 - .82*shrink*(2-shrink);
+      const progress = Math.min(1, Math.max(0,(t-.12)/.78));
+      const distance = length * (.5 - .5*Math.cos(progress*Math.PI));
+      const p = route.getPointAtLength(distance);
+      const before = route.getPointAtLength(Math.max(0,distance-1));
+      const after = route.getPointAtLength(Math.min(length,distance+1));
+      const angle = Math.atan2(after.y-before.y,after.x-before.x)*180/Math.PI + 41;
+      plane.setAttribute('transform', 'translate('+p.x+' '+p.y+') rotate('+angle+') scale('+scale+') translate(-240 -210)');
+      trail.style.strokeDashoffset = length-distance;
+      stamp.style.opacity = Math.max(0,(t-.9)*10);
+      if (t < 1) frame = requestAnimationFrame(tick);
+      else status.textContent = 'Return to sender. 127.0.0.1';
+    }
+    tick(start);
+  }
+  airmail.addEventListener('click', () => {
+    if (!airmail.classList.contains('loopback')) return fly();
+    cancelAnimationFrame(frame);
+    airmail.classList.remove('loopback');
+    plane.removeAttribute('transform');
+    status.textContent = '';
+    airmail.title = 'Test flight';
+    airmail.setAttribute('aria-label','Fly the paper plane');
+  });
+}
 const clamp = value => Math.min(1, Math.max(0, value));
 const landing = document.querySelector('.landing');
 const entries = [...document.querySelectorAll('.entry, .entry-block')];
@@ -156,11 +244,14 @@ if (panels.length) {
     const button = panel.querySelector('h2 button');
     const dialog = panel.querySelector('dialog');
     button.addEventListener('click', () => dialog.showModal());
-    dialog.addEventListener('click', event => {
-      if (event.target !== dialog) return;
-      const rect = dialog.getBoundingClientRect();
-      if (event.clientX < rect.left || event.clientX > rect.right ||
-          event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-    });
   }
+}
+
+for (const dialog of document.querySelectorAll('dialog')) {
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  });
 }

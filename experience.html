@@ -75,6 +75,7 @@
           </ul>
         </details>
       </div>
+      <button class="chip" aria-label="Open the eight-bit puzzle" aria-haspopup="dialog" title="How many bits in a byte?">
       <svg class="processor pulsing" viewBox="0 0 520 320" aria-hidden="true">
         <defs>
           <pattern id="grid" width="32" height="16" patternUnits="userSpaceOnUse" x="4">
@@ -138,7 +139,23 @@
           <path d="M-18-14-33 0l15 14M18-14 33 0 18 14M6-20-6 20"/>
         </g>
       </svg>
+      </button>
     </section>
+    <dialog id="byte" aria-labelledby="byte-title" aria-describedby="byte-tip">
+      <form method="dialog">
+        <button aria-label="Close puzzle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+      </form>
+      <div class="byte-label">BITS Pilani / 8 bits</div>
+      <h2 id="byte-title">Give me a V<span>.</span></h2>
+      <p id="byte-tip">My first initial is 86 in ASCII. Flip the bits so the numbers under the lit switches add up to 86.</p>
+      <div class="switches" role="group" aria-label="Binary switches"></div>
+      <div class="readout">
+        <div>Decimal <strong id="decimal">0</strong></div>
+        <div>ASCII <strong id="ascii">NUL</strong></div>
+      </div>
+      <div class="byte-result" role="status"></div>
+      <a href="index.html#infinity" class="unlock" hidden>See the hidden shape</a>
+    </dialog>
     <section class="wrap history" aria-labelledby="experience-title">
       <h2 id="experience-title">Experience<span>.</span></h2>
       <div class="timeline">

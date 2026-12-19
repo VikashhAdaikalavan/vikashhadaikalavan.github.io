@@ -64,9 +64,24 @@
           <a href="https://github.com/VikashhAdaikalavan"><svg aria-hidden="true"><use href="#github"/></svg> GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
         </div>
       </div>
+      <button class="airmail" aria-label="Fly the paper plane" title="Test flight">
       <svg class="flight" viewBox="0 0 480 430" aria-hidden="true">
-        <path d="M5 375C148 448 228 306 145 314S121 435 203 267" stroke-dasharray="5 9"/>
-        <g stroke-linejoin="round" fill="#142419">
+        <path class="contrail" d="M5 375C148 448 228 306 145 314S121 435 203 267" stroke-dasharray="5 9"/>
+        <defs>
+          <path id="route" d="M240 210 C345 105 393 111 420 146 C482 226 398 368 240 210 C82 52 -2 194 60 274 C87 309 135 315 240 210"/>
+          <mask id="trail">
+            <use href="#route" stroke="white" stroke-width="8"/>
+          </mask>
+        </defs>
+        <g class="postmark">
+          <use href="#route" mask="url(#trail)" stroke-dasharray="4 8" stroke-width="2.5"/>
+          <g transform="rotate(-8 240 350)">
+            <rect x="117" y="320" width="246" height="73" rx="6" stroke-width="3"/>
+            <text x="240" y="345" font-size="18" letter-spacing="2">RETURN TO SENDER</text>
+            <text x="240" y="378" font-size="30" font-weight="bold">127.0.0.1</text>
+          </g>
+        </g>
+        <g class="plane" stroke-linejoin="round" fill="#142419">
           <path d="M36 186 438 38 187 230Z"/>
           <path d="M187 230 438 38 218 254 186 328Z" fill="#264227"/>
           <path d="m186 328 32-74 48 30Z"/>
@@ -90,6 +105,8 @@
           </g>
         </g>
       </svg>
+      </button>
+      <span id="flight-status" class="sr" role="status"></span>
     </section>
   </main>
   <footer class="wrap"><a href="index.html" class="more">Home <svg aria-hidden="true"><use href="#right"/></svg></a><a href="projects.html" class="more">Projects <svg aria-hidden="true"><use href="#right"/></svg></a></footer>

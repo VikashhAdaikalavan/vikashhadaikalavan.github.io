@@ -17,6 +17,30 @@
       curve: t => [(2.5 + cos(5*t))*cos(2*t), (2.5 + cos(5*t))*sin(2*t), sin(5*t)]
     }
   ];
+  const infinity = {
+    name: 'Infinity loop', pose: [0, 0, 0], radius: .55, rings: 144, sides: 24,
+    curve: t => [3*sin(t), 1.5*sin(2*t), .78*cos(t)]
+  };
+  const promptButton = document.getElementById('prompt');
+  const [chipHint, planeHint] = document.querySelectorAll('.model .clue');
+  let ascii = false;
+  function showClue() {
+    planeHint.hidden = shapes[index] !== infinity;
+    chipHint.hidden = !ascii || !planeHint.hidden;
+  }
+  function revealModel() {
+    if (canvas.getBoundingClientRect().bottom > innerHeight) {
+      canvas.closest('figure').scrollIntoView({block:'center'});
+    }
+  }
+  promptButton.addEventListener('click', () => {
+    ascii = !ascii;
+    promptButton.setAttribute('aria-pressed', String(ascii));
+    promptButton.title = ascii ? 'Back to wireframe' : 'What if the knot was made of text?';
+    showClue();
+    schedule();
+    if (ascii) revealModel();
+  });
 
   const unit = v => {
     const length = hypot(...v);
@@ -97,10 +121,63 @@
     mesh = buildTube(shapes[index]);
     canvas.setAttribute('aria-label', '3D ' + shapes[index].name);
     document.getElementById('shape').textContent = shapes[index].name;
+    showClue();
     reset();
   }
   function schedule() {
     if (!frame) frame = requestAnimationFrame(draw);
+  }
+
+  function paintFaces(target, faces, solid) {
+    target.lineJoin = 'round';
+    for (const {a,b,c,d,shade} of faces) {
+      target.beginPath();
+      target.moveTo(a[0],a[1]);
+      target.lineTo(b[0],b[1]);
+      target.lineTo(c[0],c[1]);
+      target.lineTo(d[0],d[1]);
+      target.closePath();
+      const [fill,line] = palette[shade];
+      target.fillStyle = solid ? line : fill;
+      target.strokeStyle = line;
+      target.fill();
+      target.stroke();
+    }
+  }
+
+  // Shade the same projected faces on a grid with one pixel per character.
+  const grid = document.createElement('canvas');
+  const ink = grid.getContext('2d', {willReadFrequently:true});
+  function drawText(faces, width, height, zoom) {
+    const letters = 'VIKASHH';
+    const lineHeight = Math.max(8, height / 43);
+    ctx.font = 'bold ' + lineHeight + 'px monospace';
+    const cell = ctx.measureText('M').width;
+    const cols = Math.max(1,Math.floor(width/cell)), rows = Math.max(1,Math.floor(height/lineHeight));
+    if (grid.width !== cols || grid.height !== rows) {
+      grid.width = cols;
+      grid.height = rows;
+    }
+    ink.setTransform(zoom/cell,0,0,zoom/lineHeight,cols/2,rows/2);
+    ink.fillStyle = 'black';
+    ink.fillRect(-width,-height,2*width,2*height);
+    ink.lineWidth = cell/zoom;
+    paintFaces(ink, faces, true);
+    const pixels = ink.getImageData(0,0,cols,rows).data;
+    ctx.fillStyle = '#b2ff72';
+    ctx.textBaseline = 'middle';
+    for (let y=0; y<rows; y++) {
+      let row = '';
+      for (let x=0; x<cols; x++) {
+        const light = pixels[4*(y*cols+x)+1];
+        row += light < 145 ? ' .:+='[Math.floor(light/29)] : letters[(x+2*y)%letters.length];
+      }
+      ctx.fillText(row,-cols*cell/2,(y+.5-rows/2)*lineHeight);
+    }
+    // Mask the lit surface with the letters, retaining depth as the knot turns.
+    ctx.globalCompositeOperation = 'source-in';
+    ctx.drawImage(grid,-cols*cell/2,-rows*lineHeight/2,cols*cell,rows*lineHeight);
+    ctx.globalCompositeOperation = 'source-over';
   }
 
   function draw(now) {
@@ -112,6 +189,7 @@
       last = now;
     }
     const width = canvas.clientWidth, height = canvas.clientHeight;
+    if (!width || !height) return;
     const scale = Math.min(2.5,Math.max(1.5,window.devicePixelRatio));
     const w = Math.round(width*scale), h = Math.round(height*scale);
     if (w !== canvas.width || h !== canvas.height) {
@@ -131,9 +209,6 @@
     });
     const zoom = Math.min(width,height)*.49 / mesh.extent;
     ctx.translate(width/2,height/2);
-    ctx.scale(zoom,zoom);
-    ctx.lineJoin = 'round';
-    ctx.lineWidth = Math.min(1,width/480)/zoom;
 
     // Only draw outward faces. Nearer patches hide the grid on the far side.
     const visible = [];
@@ -141,25 +216,17 @@
       const [a,b,c,d] = face.map(i => vertices[i]);
       const normal = cross(subtract(b,a),subtract(d,a));
       if (normal[2] <= 0) continue;
-      visible.push({ a,b,c,d, normal, z:(a[2]+c[2])/2 });
-    }
-    visible.sort((a,b) => a.z-b.z);
-    for (const {a,b,c,d,normal,z} of visible) {
+      const z = (a[2]+c[2])/2;
       const [nx,ny,nz] = unit(normal);
       const light = Math.max(0, -.33*nx-.62*ny+.7*nz);
       const intensity = Math.min(1,Math.max(.18,.49+.4*light+z*.12));
-      ctx.beginPath();
-      ctx.moveTo(a[0],a[1]);
-      ctx.lineTo(b[0],b[1]);
-      ctx.lineTo(c[0],c[1]);
-      ctx.lineTo(d[0],d[1]);
-      ctx.closePath();
-      const [fill, line] = palette[Math.round(intensity*100)];
-      ctx.fillStyle = fill;
-      ctx.fill();
-      ctx.strokeStyle = line;
-      ctx.stroke();
+      visible.push({ a,b,c,d,z,shade:Math.round(intensity*100) });
     }
+    visible.sort((a,b) => a.z-b.z);
+    if (ascii) return drawText(visible,width,height,zoom);
+    ctx.scale(zoom,zoom);
+    ctx.lineWidth = Math.min(1,width/480)/zoom;
+    paintFaces(ctx, visible, false);
   }
   canvas.addEventListener('pointerdown', e => {
     if (!e.isPrimary || e.button !== 0) return;
@@ -190,5 +257,20 @@
   document.getElementById('previous').addEventListener('click', () => select(-1));
   document.getElementById('next').addEventListener('click', () => select(1));
   new ResizeObserver(schedule).observe(canvas);
+  function openShape() {
+    const fromPuzzle = location.hash === '#infinity';
+    if (!fromPuzzle && !hasLoop()) return;
+    if (!shapes.includes(infinity)) shapes.push(infinity);
+    if (!fromPuzzle) return;
+    select(shapes.indexOf(infinity)-index);
+    revealModel();
+  }
+  function hasLoop() {
+    try { return sessionStorage.getItem('infinity') === 'unlocked'; }
+    catch { return false; }
+  }
+  window.addEventListener('hashchange', openShape);
+  window.addEventListener('pageshow', e => { if (e.persisted) openShape(); });
   select(0);
+  openShape();
 })();
