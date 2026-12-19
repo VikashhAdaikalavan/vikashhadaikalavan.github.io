@@ -73,8 +73,8 @@ nav a[aria-current] { color: var(--green); }
 .resume svg,.more svg,footer svg { width: 1.04em; height: 1.04em; }
 .menu { display: none; }
 .intro { display: grid; grid-template-columns: 52% 48%; align-items: center; padding-block: clamp(60px,6vw,88px) clamp(60px,6vw,88px); flex: 1; }
-.hello { display: flex; align-items: center; gap: .7em; color: var(--green); font: 1.18rem/1.3 var(--mono); letter-spacing: -.025em; }
-.hello:before { content: ""; width: 1.65em; height: 2px; background: currentColor; }
+.hello { display: flex; align-items: center; gap: .32em; color: var(--green); font: 1.18rem/1.3 var(--mono); letter-spacing: -.025em; }
+.hello svg { width: 1.1em; height: 1.1em; margin-left: -.34em; stroke-width: 2.6; stroke-linecap: square; }
 h1 { margin: .2em 0 .27em -.043em; font-weight: 650; letter-spacing: -.061em; font-size: min(6.7vw, 5.88rem); line-height: .99; }
 h1 span { color: var(--green); }
 .bio { font-size: clamp(1.06rem,1.36vw,1.19rem); line-height: 1.62; color: var(--muted); max-width: min(25em,94%); text-wrap: pretty; }
