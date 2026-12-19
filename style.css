@@ -454,18 +454,25 @@ dialog .project-links a:hover { color:white; }
 }
 /* Cards settle into place, then each illustration assembles. */
 @media (prefers-reduced-motion:no-preference) {
-  .arriving { --delay:0s; animation:pop .65s var(--delay) both; }
-  .arriving:nth-child(even) { --delay:.085s; }
-  .arriving .upper { animation:drop .8s var(--delay) both; }
-  .arriving .middle { animation:rise .75s var(--delay) both; }
-  .arriving .lower { animation:rise .92s var(--delay) both; }
-  .arriving .station img { animation:rise .78s calc(var(--delay) + .15s) both; }
-  .arriving .station img+img { animation-delay:var(--delay); }
+  .panel { --delay:0s; }
+  .panel:nth-child(even) { --delay:.085s; }
+  /* Anchor the observed edge so the pop cannot push itself offscreen. */
+  .arriving { transform-origin:top; animation:card-pop .65s var(--delay) both; }
+  .playing .upper { animation:drop .8s var(--delay) both; }
+  .playing .middle { animation:rise .75s var(--delay) both; }
+  .playing .lower { animation:rise .92s var(--delay) both; }
+  .station.playing img { animation:rise .78s calc(var(--delay) + .15s) both; }
+  .station.playing img+img { animation-delay:var(--delay); }
   .candle,.tower { transform-box:fill-box; transform-origin:bottom; }
-  .arriving .candle { animation:grow .53s calc(var(--delay) + var(--i)*.025s) both; }
-  .arriving .tower { animation:grow .65s calc(var(--delay) + var(--i)*.056s) both; }
-  .arriving :is(.ink,.taxi-line) { stroke-dasharray:1; animation:trace .8s calc(var(--delay) + .4s) both; }
+  .playing .candle { animation:grow .53s calc(var(--delay) + var(--i)*.025s) both; }
+  .playing .tower { animation:grow .65s calc(var(--delay) + var(--i)*.056s) both; }
+  .playing :is(.ink,.taxi-line) { stroke-dasharray:1; animation:trace .8s calc(var(--delay) + .4s) both; }
   dialog[open] { animation:pop .36s; }
+}
+@keyframes card-pop {
+  0% { transform:scale(.925); opacity:0; }
+  65% { transform:scale(1.012); }
+  100% { transform:none; }
 }
 @keyframes pop {
   0% { transform:translateY(40px) scale(.925); opacity:0; }

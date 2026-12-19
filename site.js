@@ -232,12 +232,28 @@ if (landing) {
 }
 
 if (panels.length) {
+  // Keep the text steady when scrolling back up through a card.
   const reveal = new IntersectionObserver(changes => {
     for (const { target, isIntersecting, boundingClientRect } of changes) {
       if (isIntersecting) target.classList.add('arriving');
       else if (boundingClientRect.top >= innerHeight) target.classList.remove('arriving');
     }
-  }, { threshold: [0, .12] });
+  });
+
+  // An illustration can disappear behind the sticky header while its card is
+  // still visible. Rearm it at either edge, then wait for a clear re-entry.
+  const header = document.querySelector('header');
+  let thumbnails;
+  new ResizeObserver(() => {
+    thumbnails?.disconnect();
+    thumbnails = new IntersectionObserver(changes => {
+      for (const {target, isIntersecting, intersectionRatio} of changes) {
+        if (!isIntersecting) target.classList.remove('playing');
+        else if (intersectionRatio >= .12) target.classList.add('playing');
+      }
+    }, {rootMargin: `-${header.offsetHeight}px 0px 0px`, threshold: [0, .12]});
+    for (const panel of panels) thumbnails.observe(panel.querySelector('.art'));
+  }).observe(header);
 
   for (const panel of panels) {
     reveal.observe(panel);
