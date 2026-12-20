@@ -228,10 +228,14 @@ body:not(.index,.resume-page) main { background:radial-gradient(ellipse 60% 450p
 .entry .date { font:.93rem/1.5 var(--mono); margin:0; color:#b5bfb6; }
 .entry p:not(.date) { grid-column:1/-1; max-width:62ch; margin-top:.7rem; }
 .entry .org { color:var(--green); }
+@media (max-width:80em) {
+  .university { column-gap:.75rem; }
+  .university p:first-child { flex-basis:100%; }
+  .university p:nth-child(2) { padding-left:0; border:none; }
+  .university p:last-child { padding-left:.75rem; }
+}
 @media (max-width:62em) {
   .history { grid-template-columns:100%; gap:2.4rem; }
-  .university { flex-direction:column; align-items:flex-start; }
-  .university p+p { padding-left:0; border:none; }
 }
 .reach { display:grid; align-items:center; grid-template-columns:58% 42%; min-height:calc(100svh - var(--header) - 100px); padding-block:70px; }
 .reach p { max-width:37ch; margin-block:1.8rem; }
