@@ -214,6 +214,7 @@ body:not(.index,.resume-page) main { background:radial-gradient(ellipse 60% 450p
   .degree,.coursework[open] ul { animation:arrive .45s ease-out; }
 }
 .history { display:grid; grid-template-columns:32% 68%; border-top:1px solid var(--line); padding-top:clamp(44px,4vw,64px); }
+.history + .history { margin-top:clamp(44px,4vw,64px); }
 .entry { --rise:0; position:relative; padding-left:4.5rem; }
 .entry:not(:last-child) { padding-bottom:clamp(38px,3.4vw,54px); }
 .entry:not(:last-child):before { content:""; position:absolute; top:46px; left:22px; bottom:0; width:1px; background:linear-gradient(#507044,#2e402b); }
