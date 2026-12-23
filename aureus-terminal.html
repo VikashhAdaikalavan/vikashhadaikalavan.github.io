@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111314">
+  <meta name="description" content="I put my stock watchlist, precious metal prices and short news summaries in one dashboard so I could catch up without juggling tabs.">
+  <title>Vikashh Adaikalavan K | Aureus Terminal</title>
+  <link rel="icon" href="assets/prompt.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/font/latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/font/font.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+
+</head>
+<body id="top" class="study">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.8-.25.8-.56v-2.16c-3.25.71-3.93-1.38-3.93-1.38-.53-1.35-1.3-1.71-1.3-1.71-1.07-.73.08-.72.08-.72 1.17.08 1.79 1.2 1.79 1.2 1.05 1.78 2.74 1.27 3.4.96.1-.76.4-1.27.74-1.56-2.59-.3-5.32-1.3-5.32-5.77 0-1.28.46-2.32 1.2-3.14-.11-.3-.51-1.49.13-3.1 0 0 .98-.32 3.2 1.2a11.2 11.2 0 0 1 5.84 0c2.23-1.52 3.2-1.2 3.2-1.2.65 1.61.24 2.8.12 3.1a4.5 4.5 0 0 1 1.21 3.14c0 4.48-2.73 5.47-5.34 5.76.43.37.8 1.07.8 2.16v3.22c0 .31.21.67.81.56A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3 1.5h18A1.5 1.5 0 0 1 22.5 3v18a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 21V3A1.5 1.5 0 0 1 3 1.5ZM5 9v10h3.1V9H5Zm1.56-5a1.82 1.82 0 1 0 0 3.64 1.82 1.82 0 0 0 0-3.64Zm4 5v10h3.1v-5.1c0-1.33.26-2.53 1.89-2.53 1.61 0 1.65 1.49 1.65 2.61V19h3.09v-5.65c0-2.77-.6-4.63-3.84-4.63-1.53 0-2.54.82-2.95 1.61V9Z"/>
+    </symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html" aria-label="Vikashh, home">
+        <svg viewBox="0 0 32 24" aria-hidden="true"><path d="m2 3 9 9-9 9m13-1h14"/></svg>vikashh
+      </a>
+      <nav id="navigation" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="index.html#projects" aria-current="page">Projects</a>
+        <a href="experience.html">Experience</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="resume" href="resume.html">
+        Resume <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h5"/></svg>
+      </a>
+      <button class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="steps">
+      <ol class="wrap" aria-label="Project sections">
+        <li><a href="#overview" aria-current="location"><span>1</span>Overview</a></li>
+        <li><a href="#problem"><span>2</span>Problem</a></li>
+        <li><a href="#approach"><span>3</span>Approach</a></li>
+        <li><a href="#solution"><span>4</span>Solution</a></li>
+        <li><a href="#outcome"><span>5</span>Outcome</a></li>
+      </ol>
+    </div>
+    <article class="wrap">
+      <div class="case-intro" id="overview">
+        <div>
+          <a class="back" href="index.html#aureus"><svg aria-hidden="true"><use href="#right"/></svg> Back to projects</a>
+          <p class="eyebrow">Financial technology</p>
+          <h1>Aureus Terminal<span>.</span></h1>
+          <p class="lede">What changed in the markets while I was away?</p>
+          <p>I wanted to check a price, look at how it had moved and read the day's headlines without losing my place. Aureus Terminal brings those parts of my market check together.</p>
+        </div>
+        <div class="facts">
+          <p><strong>4</strong> precious metals on the watchlist</p>
+          <p><strong>2</strong> ways to catch up on the news</p>
+          <dl>
+            <div><dt>My work</dt><dd>Dashboard and data pipeline</dd></div>
+            <div><dt>Tools</dt><dd>React, Flask, Scrapy, SQLite, DistilBART</dd></div>
+          </dl>
+          <div class="project-links">
+            <a href="https://github.com/VikashhAdaikalavan/Aureus-Terminal">View on GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="case-banner"><div class="art market" aria-hidden="true"><div class="ticker"><span>Au</span><span>Ag</span><span>Pt</span><span>Pd</span></div><svg viewBox="0 0 640 400">
+      <g><g class="candle" style="--i:0" stroke="#ffe6a6" stroke-width="2"><path d="M45 212v76"/><path stroke-width="13" d="M45 230v36"/></g><g class="candle" style="--i:1" stroke="#ed9859" stroke-width="2"><path d="M74 242v84"/><path stroke-width="13" d="M74 260v43"/></g><g class="candle" style="--i:2" stroke="#ffe6a6" stroke-width="2"><path d="M103 197v92"/><path stroke-width="13" d="M103 215v50"/></g><g class="candle" style="--i:3" stroke="#ffe6a6" stroke-width="2"><path d="M132 149v100"/><path stroke-width="13" d="M132 167v57"/></g><g class="candle" style="--i:4" stroke="#ffe6a6" stroke-width="2"><path d="M161 155v76"/><path stroke-width="13" d="M161 173v36"/></g><g class="candle" style="--i:5" stroke="#ed9859" stroke-width="2"><path d="M190 122v84"/><path stroke-width="13" d="M190 140v43"/></g><g class="candle" style="--i:6" stroke="#ffe6a6" stroke-width="2"><path d="M219 144v92"/><path stroke-width="13" d="M219 162v50"/></g><g class="candle" style="--i:7" stroke="#ffe6a6" stroke-width="2"><path d="M248 170v100"/><path stroke-width="13" d="M248 188v57"/></g><g class="candle" style="--i:8" stroke="#ed9859" stroke-width="2"><path d="M277 218v76"/><path stroke-width="13" d="M277 236v36"/></g><g class="candle" style="--i:9" stroke="#ed9859" stroke-width="2"><path d="M306 180v84"/><path stroke-width="13" d="M306 198v43"/></g><g class="candle" style="--i:10" stroke="#ffe6a6" stroke-width="2"><path d="M335 185v92"/><path stroke-width="13" d="M335 203v50"/></g><g class="candle" style="--i:11" stroke="#ffe6a6" stroke-width="2"><path d="M364 146v100"/><path stroke-width="13" d="M364 164v57"/></g><g class="candle" style="--i:12" stroke="#ffe6a6" stroke-width="2"><path d="M393 160v76"/><path stroke-width="13" d="M393 178v36"/></g><g class="candle" style="--i:13" stroke="#ed9859" stroke-width="2"><path d="M422 108v84"/><path stroke-width="13" d="M422 126v43"/></g><g class="candle" style="--i:14" stroke="#ffe6a6" stroke-width="2"><path d="M451 133v92"/><path stroke-width="13" d="M451 151v50"/></g><g class="candle" style="--i:15" stroke="#ffe6a6" stroke-width="2"><path d="M480 112v100"/><path stroke-width="13" d="M480 130v57"/></g><g class="candle" style="--i:16" stroke="#ffe6a6" stroke-width="2"><path d="M509 95v76"/><path stroke-width="13" d="M509 113v36"/></g><g class="candle" style="--i:17" stroke="#ed9859" stroke-width="2"><path d="M538 109v84"/><path stroke-width="13" d="M538 127v43"/></g><g class="candle" style="--i:18" stroke="#ffe6a6" stroke-width="2"><path d="M567 71v92"/><path stroke-width="13" d="M567 89v50"/></g><g class="candle" style="--i:19" stroke="#ffe6a6" stroke-width="2"><path d="M596 44v100"/><path stroke-width="13" d="M596 62v57"/></g></g>
+      <path class="ink" d="M0 342Q100 242 153 245T268 261T435 210T650 118" pathLength="1"/>
+    </svg></div></div>
+      <section id="problem" class="chapter">
+        <div>
+          <p class="eyebrow">The problem</p>
+          <h2>A price chart only answers half my question.</h2>
+        </div>
+        <div class="story">
+          <p>When I see a stock move, the next thing I want to know is what else happened that day. I'd rather have the news close at hand than open another tab and search for it.</p>
+          <p>I also wanted to keep an eye on metal prices while looking at different stocks, without rebuilding the same watchlist every time.</p>
+        </div>
+      </section>
+      <section id="approach" class="chapter">
+        <div>
+          <p class="eyebrow">My approach</p>
+          <h2>Separate the quick glance from the longer read.</h2>
+        </div>
+        <div class="story">
+          <p>Gold, silver, platinum and palladium stay in a sidebar. The bigger chart is for whichever stock I want to explore. I can change the symbol without losing sight of the metals.</p>
+          <p>For news, I separated collecting stories from reading them. Scrapy fetches headlines and articles, a local model summarises them, and SQLite keeps the results for the dashboard and email digest.</p>
+        </div>
+      </section>
+      <section id="solution" class="chapter">
+        <div>
+          <p class="eyebrow">How it works</p>
+          <h2>One feed, two ways to read it.</h2>
+        </div>
+        <div class="story">
+          <p>Sometimes I want a quick read alongside the charts. Other times I'd rather get a roundup in my inbox. Both views use the same saved summaries, so the app doesn't have to process a story twice.</p>
+          <div class="digest"><div>Market news</div><div>Local summary</div><div><span>Dashboard</span><span>Email digest</span></div></div>
+        </div>
+      </section>
+      <section id="outcome" class="chapter">
+        <div>
+          <p class="eyebrow">The result</p>
+          <h2>I can follow a move without losing the context.</h2>
+        </div>
+        <div class="story">
+          <p>I can check a chart, scan recent news and decide which stories deserve a closer read. The headlines give me somewhere to start looking. They can't tell me on their own why a price moved.</p>
+          <p>The summaries run locally. The dashboard still needs a connection for fresh prices and articles.</p>
+        </div>
+      </section>
+      <div class="case-end">
+        <a class="back" href="index.html#projects"><svg aria-hidden="true"><use href="#right"/></svg> All projects</a>
+        <a class="next-project" href="nyc-taxi.html"><small>Next project</small>NYC Taxi Trip Analysis <svg aria-hidden="true"><use href="#right"/></svg></a>
+      </div>
+    </article>
+  </main>
+  <footer class="wrap">
+    <a href="https://github.com/VikashhAdaikalavan">GitHub</a>
+    <a href="https://www.linkedin.com/in/k-vikashh-adaikalavan-b787472b6/">LinkedIn</a>
+    <a href="#top">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+</body>
+</html>

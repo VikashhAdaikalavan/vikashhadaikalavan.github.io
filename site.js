@@ -146,13 +146,30 @@ if (airmail) {
 const clamp = value => Math.min(1, Math.max(0, value));
 const landing = document.querySelector('.landing');
 const entries = [...document.querySelectorAll('.entry, .entry-block')];
-let pending = false;
+const steps = document.querySelector('.steps');
+const sectionLinks = steps ? [...steps.querySelectorAll('a')] : landing ? links.slice(0,2) : [];
+const sections = sectionLinks.map(a => document.querySelector(a.hash || '#top'));
+let active, pending = false;
 
 // Measure untransformed containers, then update the artwork in one frame.
 function updateScene() {
   pending = false;
   const h = window.innerHeight;
   const still = motion.matches;
+  if (sections.length) {
+    const marker = steps?.getBoundingClientRect().bottom ?? document.querySelector('header').offsetHeight;
+    const line = marker + Math.min(125,h*.22);
+    let current = sections.findLastIndex(s => s.getBoundingClientRect().top <= line);
+    if (steps && scrollY + h >= document.documentElement.scrollHeight - 2) current = sections.length - 1;
+    if (!steps && sections[1].getBoundingClientRect().bottom <= line) current = 0;
+    if (active !== current) {
+      sectionLinks.forEach((a,i) => {
+        if (i === Math.max(0,current)) a.setAttribute('aria-current',i===0 && !steps ? 'page' : 'location');
+        else a.removeAttribute('aria-current');
+      });
+      active = current;
+    }
+  }
   const positions = entries.map(entry => entry.getBoundingClientRect().top);
   if (landing) {
     const travel = still ? 0 : Math.min(scrollY, h);
@@ -255,12 +272,7 @@ if (panels.length) {
     for (const panel of panels) thumbnails.observe(panel.querySelector('.art'));
   }).observe(header);
 
-  for (const panel of panels) {
-    reveal.observe(panel);
-    const button = panel.querySelector('h2 button');
-    const dialog = panel.querySelector('dialog');
-    button.addEventListener('click', () => dialog.showModal());
-  }
+  for (const panel of panels) reveal.observe(panel);
 }
 
 for (const dialog of document.querySelectorAll('dialog')) {
@@ -269,5 +281,29 @@ for (const dialog of document.querySelectorAll('dialog')) {
     const rect = dialog.getBoundingClientRect();
     if (event.clientX < rect.left || event.clientX > rect.right ||
         event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  });
+}
+
+// A straight track illustrates the radius selected in StationPing.
+const radius = document.querySelector('#radius');
+if (radius) {
+  const demo = radius.closest('.alarm-demo');
+  const showRadius = () => {
+    demo.style.setProperty('--distance', radius.value * 5 + '%');
+    demo.querySelector('output').textContent = radius.value + ' km';
+    radius.setAttribute('aria-valuetext', radius.value + ' km before my stop');
+  };
+  radius.addEventListener('input', showRadius);
+  showRadius();
+}
+
+// Both bars use the same scale. Daytime in the selected zone is always 1.
+const zones = document.querySelectorAll('.choices button');
+for (const button of zones) {
+  button.addEventListener('click', () => {
+    for (const other of zones) other.setAttribute('aria-pressed', String(other === button));
+    const chart = button.closest('.compare');
+    chart.querySelector('.rate + .rate i').style.width = Number(button.dataset.ratio)*20 + '%';
+    chart.querySelector('output').textContent = button.dataset.ratio + 'x';
   });
 }
