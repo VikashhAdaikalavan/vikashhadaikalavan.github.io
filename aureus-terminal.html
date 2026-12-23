@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111314">
-  <meta name="description" content="I put my stock watchlist, precious metal prices and short news summaries in one dashboard so I could catch up without juggling tabs.">
+  <meta name="description" content="Aureus Terminal brings stock charts, precious metal prices and locally generated news summaries into one dashboard.">
   <title>Vikashh Adaikalavan K | Aureus Terminal</title>
   <link rel="icon" href="assets/prompt.svg" type="image/svg+xml">
   <link rel="preload" href="assets/font/latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -49,29 +49,60 @@
     </div>
   </header>
   <main id="main">
-    <div class="steps">
-      <ol class="wrap" aria-label="Project sections">
-        <li><a href="#overview" aria-current="location"><span>1</span>Overview</a></li>
-        <li><a href="#problem"><span>2</span>Problem</a></li>
-        <li><a href="#approach"><span>3</span>Approach</a></li>
-        <li><a href="#solution"><span>4</span>Solution</a></li>
-        <li><a href="#outcome"><span>5</span>Outcome</a></li>
-      </ol>
-    </div>
+    <aside class="reader" aria-label="Project navigation">
+      <details class="steps">
+        <summary title="Jump to section">
+          <svg class="command" viewBox="0 0 32 24" aria-hidden="true"><path d="m2 3 9 9-9 9m13-1h14"/></svg>
+          <span class="sr">Jump to section. Current section is </span>
+          <span class="current-section">Overview</span>
+          <svg class="caret" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 10 5-5 5 5"/></svg>
+        </summary>
+        <div class="outline">
+          <p>Jump to section</p>
+          <ol>
+            <li><a href="#overview" aria-current="location"><span>Overview</span><small>Project overview</small></a></li>
+            <li><a href="#problem"><span>Problem</span><small>Prices and news are often in separate places.</small></a></li>
+            <li><a href="#approach"><span>Approach</span><small>A watchlist that stays in view.</small></a></li>
+            <li><a href="#solution"><span>Solution</span><small>One feed for the dashboard and email.</small></a></li>
+            <li><a href="#outcome"><span>Outcome</span><small>Market context at a glance.</small></a></li>
+          </ol>
+        </div>
+      </details>
+      <div class="meter">
+        <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Reading position">
+        <span aria-hidden="true">0%</span>
+      </div>
+      <div class="jump">
+        <button type="button" aria-label="Previous section" title="Previous section"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button type="button" aria-label="Next section" title="Next section"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </aside>
     <article class="wrap">
       <div class="case-intro" id="overview">
         <div>
           <a class="back" href="index.html#aureus"><svg aria-hidden="true"><use href="#right"/></svg> Back to projects</a>
           <p class="eyebrow">Financial technology</p>
           <h1>Aureus Terminal<span>.</span></h1>
-          <p class="lede">What changed in the markets while I was away?</p>
-          <p>I wanted to check a price, look at how it had moved and read the day's headlines without losing my place. Aureus Terminal brings those parts of my market check together.</p>
+          <p class="lede">What was happening in the market when a stock price moved?</p>
+          <p>Aureus Terminal lets readers follow individual stocks while keeping an eye on precious metals and recent financial news. The same news summaries are available in an email digest.</p>
         </div>
         <div class="facts">
-          <p><strong>4</strong> precious metals on the watchlist</p>
-          <p><strong>2</strong> ways to catch up on the news</p>
+          <h2>From article to inbox</h2>
+          <ol class="flow">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h16v14q0 2-2 2H4q-2 0-2-2V8h3zm4 4h8m-8 4h8m-8 4h5"/></svg>
+              <div><strong>Collect market news</strong><p>Scrapy gathers headlines and articles from financial news sites.</p></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16M4 9h12M4 14h16M4 19h9"/></svg>
+              <div><strong>Summarise locally</strong><p>DistilBART produces a short summary of each article.</p></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>
+              <div><strong>Read or subscribe</strong><p>The dashboard and email digest share the same saved summaries.</p></div>
+            </li>
+          </ol>
           <dl>
-            <div><dt>My work</dt><dd>Dashboard and data pipeline</dd></div>
             <div><dt>Tools</dt><dd>React, Flask, Scrapy, SQLite, DistilBART</dd></div>
           </dl>
           <div class="project-links">
@@ -86,41 +117,41 @@
       <section id="problem" class="chapter">
         <div>
           <p class="eyebrow">The problem</p>
-          <h2>A price chart only answers half my question.</h2>
+          <h2>Prices and news are often in separate places.</h2>
         </div>
         <div class="story">
-          <p>When I see a stock move, the next thing I want to know is what else happened that day. I'd rather have the news close at hand than open another tab and search for it.</p>
-          <p>I also wanted to keep an eye on metal prices while looking at different stocks, without rebuilding the same watchlist every time.</p>
+          <p>Following a price change usually involves checking a chart, looking up recent headlines and returning to the chart to compare dates.</p>
+          <p>That gets harder across several assets, especially when switching between stocks also means losing sight of a watchlist.</p>
         </div>
       </section>
       <section id="approach" class="chapter">
         <div>
-          <p class="eyebrow">My approach</p>
-          <h2>Separate the quick glance from the longer read.</h2>
+          <p class="eyebrow">The approach</p>
+          <h2>A watchlist that stays in view.</h2>
         </div>
         <div class="story">
-          <p>Gold, silver, platinum and palladium stay in a sidebar. The bigger chart is for whichever stock I want to explore. I can change the symbol without losing sight of the metals.</p>
-          <p>For news, I separated collecting stories from reading them. Scrapy fetches headlines and articles, a local model summarises them, and SQLite keeps the results for the dashboard and email digest.</p>
+          <p>The sidebar keeps gold, silver, platinum and palladium prices visible while the main chart updates for the selected stock.</p>
+          <p>A separate process collects articles with Scrapy, summarises them locally with DistilBART and stores the results in SQLite. Opening the dashboard doesn't start a new round of article processing.</p>
         </div>
       </section>
       <section id="solution" class="chapter">
         <div>
           <p class="eyebrow">How it works</p>
-          <h2>One feed, two ways to read it.</h2>
+          <h2>One feed for the dashboard and email.</h2>
         </div>
         <div class="story">
-          <p>Sometimes I want a quick read alongside the charts. Other times I'd rather get a roundup in my inbox. Both views use the same saved summaries, so the app doesn't have to process a story twice.</p>
+          <p>Readers can scan headlines alongside a chart or receive a roundup by email. Both use the same saved summaries, so each article only needs to be processed once.</p>
           <div class="digest"><div>Market news</div><div>Local summary</div><div><span>Dashboard</span><span>Email digest</span></div></div>
         </div>
       </section>
       <section id="outcome" class="chapter">
         <div>
           <p class="eyebrow">The result</p>
-          <h2>I can follow a move without losing the context.</h2>
+          <h2>Market context at a glance.</h2>
         </div>
         <div class="story">
-          <p>I can check a chart, scan recent news and decide which stories deserve a closer read. The headlines give me somewhere to start looking. They can't tell me on their own why a price moved.</p>
-          <p>The summaries run locally. The dashboard still needs a connection for fresh prices and articles.</p>
+          <p>The dashboard makes it easier to see which stories coincided with a price change and decide which ones merit a closer look. Timing alone can't establish what caused the move.</p>
+          <p>Summarisation runs on the local machine. Fetching fresh prices and articles still requires an internet connection.</p>
         </div>
       </section>
       <div class="case-end">

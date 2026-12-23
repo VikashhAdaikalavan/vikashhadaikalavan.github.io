@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111314">
-  <meta name="description" content="I made a destination alarm that wakes me up a few kilometres before I need to get off, even if my train is late.">
+  <meta name="description" content="StationPing wakes passengers when their train or bus comes within a chosen distance of their stop.">
   <title>Vikashh Adaikalavan K | StationPing</title>
   <link rel="icon" href="assets/prompt.svg" type="image/svg+xml">
   <link rel="preload" href="assets/font/latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -49,29 +49,60 @@
     </div>
   </header>
   <main id="main">
-    <div class="steps">
-      <ol class="wrap" aria-label="Project sections">
-        <li><a href="#overview" aria-current="location"><span>1</span>Overview</a></li>
-        <li><a href="#problem"><span>2</span>Problem</a></li>
-        <li><a href="#approach"><span>3</span>Approach</a></li>
-        <li><a href="#solution"><span>4</span>Solution</a></li>
-        <li><a href="#outcome"><span>5</span>Outcome</a></li>
-      </ol>
-    </div>
+    <aside class="reader" aria-label="Project navigation">
+      <details class="steps">
+        <summary title="Jump to section">
+          <svg class="command" viewBox="0 0 32 24" aria-hidden="true"><path d="m2 3 9 9-9 9m13-1h14"/></svg>
+          <span class="sr">Jump to section. Current section is </span>
+          <span class="current-section">Overview</span>
+          <svg class="caret" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 10 5-5 5 5"/></svg>
+        </summary>
+        <div class="outline">
+          <p>Jump to section</p>
+          <ol>
+            <li><a href="#overview" aria-current="location"><span>Overview</span><small>Project overview</small></a></li>
+            <li><a href="#problem"><span>Problem</span><small>Arrival times can change overnight.</small></a></li>
+            <li><a href="#approach"><span>Approach</span><small>Distance determines when the alarm rings.</small></a></li>
+            <li><a href="#solution"><span>Solution</span><small>Choosing a wake-up radius.</small></a></li>
+            <li><a href="#outcome"><span>Outcome</span><small>One alarm for the journey.</small></a></li>
+          </ol>
+        </div>
+      </details>
+      <div class="meter">
+        <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Reading position">
+        <span aria-hidden="true">0%</span>
+      </div>
+      <div class="jump">
+        <button type="button" aria-label="Previous section" title="Previous section"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button type="button" aria-label="Next section" title="Next section"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </aside>
     <article class="wrap">
       <div class="case-intro" id="overview">
         <div>
           <a class="back" href="index.html#stationping"><svg aria-hidden="true"><use href="#right"/></svg> Back to projects</a>
           <p class="eyebrow">Mobile development</p>
           <h1>StationPing<span>.</span></h1>
-          <p class="lede">Ever tried to sleep on a train but kept waking up to check how far you were from your stop?</p>
-          <p>The alarm I wanted to set was simple. Wake me up when I'm five kilometres from my stop. I built StationPing for train and bus journeys where I know where I'm getting off but can't be sure when.</p>
+          <p class="lede">How can passengers sleep through a delay without missing their stop?</p>
+          <p>StationPing is an Android alarm for train and bus journeys. It uses the phone's location to wake passengers near their stop, so they can sleep without having to guess when they'll arrive.</p>
         </div>
         <div class="facts">
-          <p><strong>1 to 20 km</strong> range for the wake-up alarm</p>
-          <p><strong>Offline</strong> station lookup</p>
+          <h2>Setting a stop alarm</h2>
+          <ol class="flow">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>
+              <div><strong>Choose a destination</strong><p>Search the offline station list or enter coordinates.</p></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v5m0 10v5M2 12h5m10 0h5m-1 0a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 12h.1"/></svg>
+              <div><strong>Set the wake-up distance</strong><p>Pick a radius from 1 to 20 km around the stop.</p></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16l-2-4V9a6 6 0 1 0-12 0v5ZM10 21q2 2 4 0M12 2v1"/></svg>
+              <div><strong>Start the journey</strong><p>The alarm rings when the phone enters that radius, even if the train is late.</p></div>
+            </li>
+          </ol>
           <dl>
-            <div><dt>My work</dt><dd>Android app design and development</dd></div>
             <div><dt>Tools</dt><dd>Kotlin, Jetpack Compose, Android</dd></div>
           </dl>
           <div class="project-links">
@@ -87,46 +118,46 @@
       <section id="problem" class="chapter">
         <div>
           <p class="eyebrow">The problem</p>
-          <h2>A timetable makes a poor alarm clock.</h2>
+          <h2>Arrival times can change overnight.</h2>
         </div>
         <div class="story">
-          <p>Say my train is due at 5 am. I set an alarm for 4:30, wake up and find out we're running two hours late. Now I have to guess again, and I know I'll keep checking the time if I go back to sleep.</p>
-          <p>The one thing that hasn't changed is the station where I need to get off.</p>
+          <p>An alarm set for 4:30 am makes sense for a train due at 5 am. If the train runs two hours late, the alarm still goes off at 4:30.</p>
+          <p>Going back to sleep means estimating a new arrival time, often with little information about how the rest of the journey will go.</p>
         </div>
       </section>
       <section id="approach" class="chapter">
         <div>
-          <p class="eyebrow">My approach</p>
-          <h2>Set a distance instead of a time.</h2>
+          <p class="eyebrow">The approach</p>
+          <h2>Distance determines when the alarm rings.</h2>
         </div>
         <div class="story">
-          <p>I used the phone's location to measure the distance to a destination. The app checks whether the phone is inside the radius I've chosen. Once it is, the alarm rings.</p>
-          <p>I included an offline station list so I can look up a stop on the train. For bus trips or a place that isn't in the list, I can enter the coordinates myself.</p>
+          <p>StationPing compares the phone's location with the coordinates of the destination. The alarm triggers as soon as the reported distance falls within the selected radius.</p>
+          <p>Passengers can search an offline station list or enter coordinates for a bus stop or another destination.</p>
         </div>
       </section>
       <section id="solution" class="chapter">
         <div>
           <p class="eyebrow">How it works</p>
-          <h2>How early would you want to wake up?</h2>
+          <h2>Choosing a wake-up radius.</h2>
         </div>
         <div class="story">
-          <p>The distance is a straight line to the stop. On a winding route, the train may still have further to travel. Try moving the slider to see where the alarm would ring on a straight stretch of track.</p>
+          <p>Move the slider to see where the alarm would ring on a straight route. StationPing measures distance in a straight line, so the remaining journey may be longer on a winding road or railway.</p>
           <div class="alarm-demo">
-            <label for="radius">Wake me up <output for="radius">5 km</output> before my stop</label>
+            <label for="radius">Ring <output for="radius">5 km</output> before the stop</label>
             <div class="track"><i></i></div>
-            <div class="ends"><span>20 km away</span><span>My stop</span></div>
-            <input type="range" min="1" max="20" value="5" id="radius" aria-valuetext="5 kilometres before my stop">
+            <div class="ends"><span>20 km away</span><span>Stop</span></div>
+            <input type="range" min="1" max="20" value="5" id="radius" aria-valuetext="5 kilometres before the stop">
           </div>
         </div>
       </section>
       <section id="outcome" class="chapter">
         <div>
           <p class="eyebrow">The result</p>
-          <h2>If the train runs late, I can keep sleeping.</h2>
+          <h2>One alarm for the journey.</h2>
         </div>
         <div class="story">
-          <p>Once I've picked a stop and started the journey, a change to the timetable doesn't mean setting another alarm. The Android app tracks my distance in the background.</p>
-          <p>It still needs an accurate location fix. I made the distance visible during the trip so I can see what the app is using to trigger the alarm.</p>
+          <p>Once the journey starts, StationPing checks the phone's location in the background. A delayed arrival no longer requires the passenger to reset the alarm.</p>
+          <p>The app displays the current distance to the stop. An accurate location fix is still necessary for the alarm to trigger at the intended point.</p>
         </div>
       </section>
       <div class="case-end">

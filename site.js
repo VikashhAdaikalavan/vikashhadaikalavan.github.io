@@ -149,6 +149,38 @@ const entries = [...document.querySelectorAll('.entry, .entry-block')];
 const steps = document.querySelector('.steps');
 const sectionLinks = steps ? [...steps.querySelectorAll('a')] : landing ? links.slice(0,2) : [];
 const sections = sectionLinks.map(a => document.querySelector(a.hash || '#top'));
+const reader = document.querySelector('.reader');
+const progress = reader?.querySelector('.meter input');
+const [previousSection, nextSection] = reader?.querySelectorAll('button') ?? [];
+if (reader) {
+  const summary = steps.querySelector('summary');
+  const close = () => { steps.open = false; };
+  steps.addEventListener('toggle', () => {
+    if (steps.open) steps.querySelector('[aria-current]')?.scrollIntoView({block:'nearest', behavior:'instant'});
+  });
+  steps.addEventListener('click', event => {
+    if (event.target.closest('a')) close();
+  });
+  document.addEventListener('click', event => {
+    if (!steps.contains(event.target)) close();
+  });
+  document.addEventListener('focusin', event => {
+    if (!steps.contains(event.target)) close();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && steps.open) {
+      close();
+      summary.focus({preventScroll:true});
+    }
+  });
+
+  progress.addEventListener('input', () => {
+    const limit = document.documentElement.scrollHeight - innerHeight;
+    scrollTo({top:limit * progress.valueAsNumber / 100, behavior:'instant'});
+  });
+  previousSection.addEventListener('click', () => sectionLinks[active-1]?.click());
+  nextSection.addEventListener('click', () => sectionLinks[active+1]?.click());
+}
 let active, pending = false;
 
 // Measure untransformed containers, then update the artwork in one frame.
@@ -157,16 +189,31 @@ function updateScene() {
   const h = window.innerHeight;
   const still = motion.matches;
   if (sections.length) {
-    const marker = steps?.getBoundingClientRect().bottom ?? document.querySelector('header').offsetHeight;
+    const marker = document.querySelector('header').offsetHeight;
     const line = marker + Math.min(125,h*.22);
-    let current = sections.findLastIndex(s => s.getBoundingClientRect().top <= line);
-    if (steps && scrollY + h >= document.documentElement.scrollHeight - 2) current = sections.length - 1;
+    let current = 0;
+    for (let i = 1; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top <= line) current = i;
+    }
+    if (reader) {
+      const limit = Math.max(1,document.documentElement.scrollHeight - h);
+      const percent = clamp(scrollY / limit) * 100;
+      if (scrollY >= limit - 2) current = sections.length - 1;
+      progress.value = percent;
+      progress.style.setProperty('--progress', percent + '%');
+      progress.nextElementSibling.textContent = Math.round(percent) + '%';
+    }
     if (!steps && sections[1].getBoundingClientRect().bottom <= line) current = 0;
     if (active !== current) {
       sectionLinks.forEach((a,i) => {
-        if (i === Math.max(0,current)) a.setAttribute('aria-current',i===0 && !steps ? 'page' : 'location');
+        if (i === current) a.setAttribute('aria-current',i===0 && !steps ? 'page' : 'location');
         else a.removeAttribute('aria-current');
       });
+      if (reader) {
+        reader.querySelector('.current-section').textContent = sectionLinks[current].querySelector('span').textContent;
+        previousSection.disabled = current === 0;
+        nextSection.disabled = current === sections.length - 1;
+      }
       active = current;
     }
   }
@@ -291,7 +338,7 @@ if (radius) {
   const showRadius = () => {
     demo.style.setProperty('--distance', radius.value * 5 + '%');
     demo.querySelector('output').textContent = radius.value + ' km';
-    radius.setAttribute('aria-valuetext', radius.value + ' km before my stop');
+    radius.setAttribute('aria-valuetext', radius.value + ' km before the stop');
   };
   radius.addEventListener('input', showRadius);
   showRadius();
@@ -307,3 +354,61 @@ for (const button of zones) {
     chart.querySelector('output').textContent = button.dataset.ratio + 'x';
   });
 }
+
+// Soften discrete wheel steps while leaving touch, zoom and fine scrolling native.
+const finePointer = matchMedia('(any-pointer: fine)');
+function enableWheelGlide() {
+  let frame = 0, destination = 0, previous = 0, lastPosition = 0;
+  const stop = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+  };
+
+  function advance(now) {
+    // Yield if the browser moved the page (e.g. find-in-page or an anchor).
+    if (Math.abs(scrollY - lastPosition) > 1) return stop();
+    const elapsed = Math.min(60, Math.max(1, now - previous));
+    previous = now;
+    const remaining = destination - scrollY;
+    const distance = remaining * (1 - Math.exp(-elapsed / 98));
+    const done = Math.abs(remaining) <= 1;
+    const next = scrollY + Math.sign(remaining) * Math.max(1, Math.abs(distance));
+    scrollTo({top: done ? destination : next, behavior: 'instant'});
+    lastPosition = scrollY;
+    frame = done ? 0 : requestAnimationFrame(advance);
+  }
+
+  function wheel(event) {
+    const {deltaMode, deltaY} = event;
+    if (!event.cancelable || event.defaultPrevented || event.ctrlKey || event.metaKey ||
+        event.shiftKey || event.altKey || event.deltaX || !deltaY ||
+        (!deltaMode && (Math.abs(deltaY) < 50 || !Number.isInteger(deltaY))) ||
+        event.target.closest?.('dialog, .outline, input, textarea, select, [contenteditable]')) return stop();
+
+    const step = deltaY * (deltaMode === 1 ? 36 : deltaMode === 2 ? innerHeight : 1);
+    const limit = document.documentElement.scrollHeight - innerHeight;
+    if (limit <= 0) return stop();
+    event.preventDefault();
+    if (!frame || (destination - scrollY) * step < 0) destination = scrollY;
+    destination = Math.max(0, Math.min(limit, destination + step));
+    if (!frame) {
+      previous = performance.now() - 12;
+      lastPosition = scrollY;
+      frame = requestAnimationFrame(advance);
+    }
+  }
+
+  function sync() {
+    stop();
+    window.removeEventListener('wheel', wheel);
+    if (finePointer.matches && !motion.matches)
+      window.addEventListener('wheel', wheel, {passive:false});
+  }
+  for (const type of ['pointerdown','touchstart','keydown','hashchange','pagehide','resize']) {
+    window.addEventListener(type, stop, {passive:true});
+  }
+  finePointer.addEventListener('change', sync);
+  motion.addEventListener('change', sync);
+  sync();
+}
+enableWheelGlide();

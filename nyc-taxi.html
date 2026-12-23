@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111314">
-  <meta name="description" content="I mapped 1.44 million trips to see where pickups shift at night and tested how well I could predict the next hour's demand.">
+  <meta name="description" content="The project maps 1.44 million trips, compares pickup rates by area and forecasts demand an hour ahead.">
   <title>Vikashh Adaikalavan K | NYC Taxi Trip Analysis</title>
   <link rel="icon" href="assets/prompt.svg" type="image/svg+xml">
   <link rel="preload" href="assets/font/latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -49,29 +49,52 @@
     </div>
   </header>
   <main id="main">
-    <div class="steps">
-      <ol class="wrap" aria-label="Project sections">
-        <li><a href="#overview" aria-current="location"><span>1</span>Overview</a></li>
-        <li><a href="#problem"><span>2</span>Problem</a></li>
-        <li><a href="#approach"><span>3</span>Approach</a></li>
-        <li><a href="#solution"><span>4</span>Analysis</a></li>
-        <li><a href="#outcome"><span>5</span>Outcome</a></li>
-      </ol>
-    </div>
+    <aside class="reader" aria-label="Project navigation">
+      <details class="steps">
+        <summary title="Jump to section">
+          <svg class="command" viewBox="0 0 32 24" aria-hidden="true"><path d="m2 3 9 9-9 9m13-1h14"/></svg>
+          <span class="sr">Jump to section. Current section is </span>
+          <span class="current-section">Overview</span>
+          <svg class="caret" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 10 5-5 5 5"/></svg>
+        </summary>
+        <div class="outline">
+          <p>Jump to section</p>
+          <ol>
+            <li><a href="#overview" aria-current="location"><span>Overview</span><small>Project overview</small></a></li>
+            <li><a href="#problem"><span>Problem</span><small>Daily totals hide changes between shifts.</small></a></li>
+            <li><a href="#approach"><span>Approach</span><small>Defining zones from pickup locations.</small></a></li>
+            <li><a href="#solution"><span>Analysis</span><small>Zone 8 saw 4.8 times as many pickups per hour at night.</small></a></li>
+            <li><a href="#outcome"><span>Outcome</span><small>Forecast error fell by 46.7% on the test set.</small></a></li>
+          </ol>
+        </div>
+      </details>
+      <div class="meter">
+        <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Reading position">
+        <span aria-hidden="true">0%</span>
+      </div>
+      <div class="jump">
+        <button type="button" aria-label="Previous section" title="Previous section"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button type="button" aria-label="Next section" title="Next section"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </aside>
     <article class="wrap">
       <div class="case-intro" id="overview">
         <div>
           <a class="back" href="index.html#taxi"><svg aria-hidden="true"><use href="#right"/></svg> Back to projects</a>
           <p class="eyebrow">Data science</p>
           <h1>NYC Taxi Trip Analysis<span>.</span></h1>
-          <p class="lede">If you drove a taxi in New York, where would you look for your next fare after dark?</p>
-          <p>I started with a fairly practical question. Would the places that keep a driver busy during the day still be worth heading to at night? I used six months of New York taxi trips to find out.</p>
+          <p class="lede">Where does demand for New York taxis rise after dark?</p>
+          <p>The analysis uses 1.44 million New York City taxi trips from January to June 2016 to identify pickup hotspots, compare day and night activity and forecast hourly demand in each area.</p>
         </div>
         <div class="facts">
-          <p><strong>1.44M</strong> trips from January to June 2016</p>
-          <p><strong>4.8x</strong> the daytime pickup rate after dark in Zone 8</p>
+          <h2>Forecast accuracy</h2>
+          <p>Mean absolute error in pickups per zone per hour. Lower is better.</p>
+          <div class="forecast">
+            <div>Previous hour's count <strong>5.89</strong></div>
+            <div>Gradient boosting <strong>3.14</strong></div>
+          </div>
+          <p>The model reduced error by 46.7% on the June 17 to 30, 2016 test set.</p>
           <dl>
-            <div><dt>My work</dt><dd>Data analysis and forecasting</dd></div>
             <div><dt>Tools</dt><dd>Python, pandas, scikit-learn, Folium</dd></div>
           </dl>
           <div class="project-links">
@@ -119,30 +142,30 @@
       <section id="problem" class="chapter">
         <div>
           <p class="eyebrow">The problem</p>
-          <h2>A busy neighbourhood at noon can look very different at midnight.</h2>
+          <h2>Daily totals hide changes between shifts.</h2>
         </div>
         <div class="story">
-          <p>A map of all the pickups shows where most rides start. It doesn't tell a driver much about which areas get busier after dark. I wanted to see how the picture changed with the time of day.</p>
-          <p>I also wanted to know whether the recent history of an area could help predict how many people would hail a cab there in the next hour.</p>
+          <p>A neighbourhood with the most pickups over a full day may be quieter by the time a night shift begins. Drivers need to know how demand changes across the city by hour.</p>
+          <p>The analysis also tests whether recent pickup patterns can improve on a simple forecast that assumes the next hour will look like the last.</p>
         </div>
       </section>
       <section id="approach" class="chapter">
         <div>
-          <p class="eyebrow">My approach</p>
-          <h2>Let the pickups define the neighbourhoods.</h2>
+          <p class="eyebrow">The approach</p>
+          <h2>Defining zones from pickup locations.</h2>
         </div>
         <div class="story">
-          <p>I grouped nearby pickup coordinates with DBSCAN, then assigned trips to the nearest group within 300 metres. The zone numbers in my analysis refer to those clusters, not official taxi districts.</p>
-          <p>I counted 6 am to 8 pm as daytime. That left ten hours for the night shift and fourteen for the day. Comparing raw totals would give the day shift a four-hour head start, so I compared pickups per hour.</p>
+          <p>DBSCAN grouped nearby pickup locations into clusters. Each trip was then assigned to the nearest clustered sample point within 300 metres. The zone numbers refer to these clusters rather than official taxi districts.</p>
+          <p>Daytime ran from 6 am to 8 pm, leaving 14 daytime hours and 10 nighttime hours. Comparing pickups per hour accounts for the difference in shift length.</p>
         </div>
       </section>
       <section id="solution" class="chapter">
         <div>
           <p class="eyebrow">The analysis</p>
-          <h2>One zone got nearly five times busier at night.</h2>
+          <h2>Zone 8 saw 4.8 times as many pickups per hour at night.</h2>
         </div>
         <div class="story">
-          <p>Zone 8 had 1,195 daytime pickups and 4,098 at night. Adjusting for the length of each shift brought the night rate to 4.8 times the day rate. Compare that with the busiest cluster, Zone 0.</p>
+          <p>Zone 8 recorded 1,195 daytime pickups and 4,098 at night. The busiest cluster overall, Zone 0, showed the opposite pattern. Its hourly pickup rate fell by 31% after dark.</p>
           <div class="compare">
             <div class="choices" role="group" aria-label="Compare pickup rates">
               <button data-ratio="4.80" aria-pressed="true">Zone 8</button>
@@ -158,11 +181,11 @@
       <section id="outcome" class="chapter">
         <div>
           <p class="eyebrow">The result</p>
-          <h2>Could I beat last hour's count?</h2>
+          <h2>Forecast error fell by 46.7% on the test set.</h2>
         </div>
         <div class="story">
-          <p>My baseline was to use the last hour's pickup count as the forecast for the next one. I tested a gradient boosting model using earlier pickup counts, calendar patterns and weather. Over the last 14 days of June, the mean absolute error fell from 5.89 to 3.14 pickups per zone per hour.</p>
-          <p>That's a 46.7% reduction on this test. For a live forecast, I'd need to learn the zones using only past trips and use weather information available at prediction time. The notebook used the full period to define zones and recorded weather for each day.</p>
+          <p>A gradient boosting model used past pickup counts, calendar patterns and weather to forecast the next hour. Over the last 14 days of June 2016, its mean absolute error was 3.14 pickups per zone per hour, compared with 5.89 for the previous-hour baseline.</p>
+          <p>The analysis used the full dataset to define zones and recorded weather for each day. A live forecast would need to define zones from past trips alone and use only weather information available at prediction time.</p>
         </div>
       </section>
       <div class="case-end">

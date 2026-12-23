@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111314">
-  <meta name="description" content="My assistant searches PDFs, images and audio together, so I can ask a question without uploading confidential files.">
+  <meta name="description" content="The assistant searches PDFs, images and audio recordings offline and shows the sources behind each answer.">
   <title>Vikashh Adaikalavan K | Multimodal Offline Research Assistant</title>
   <link rel="icon" href="assets/prompt.svg" type="image/svg+xml">
   <link rel="preload" href="assets/font/latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -49,29 +49,60 @@
     </div>
   </header>
   <main id="main">
-    <div class="steps">
-      <ol class="wrap" aria-label="Project sections">
-        <li><a href="#overview" aria-current="location"><span>1</span>Overview</a></li>
-        <li><a href="#problem"><span>2</span>Problem</a></li>
-        <li><a href="#approach"><span>3</span>Approach</a></li>
-        <li><a href="#solution"><span>4</span>Solution</a></li>
-        <li><a href="#outcome"><span>5</span>Outcome</a></li>
-      </ol>
-    </div>
+    <aside class="reader" aria-label="Project navigation">
+      <details class="steps">
+        <summary title="Jump to section">
+          <svg class="command" viewBox="0 0 32 24" aria-hidden="true"><path d="m2 3 9 9-9 9m13-1h14"/></svg>
+          <span class="sr">Jump to section. Current section is </span>
+          <span class="current-section">Overview</span>
+          <svg class="caret" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 10 5-5 5 5"/></svg>
+        </summary>
+        <div class="outline">
+          <p>Jump to section</p>
+          <ol>
+            <li><a href="#overview" aria-current="location"><span>Overview</span><small>Project overview</small></a></li>
+            <li><a href="#problem"><span>Problem</span><small>One question can span several files.</small></a></li>
+            <li><a href="#approach"><span>Approach</span><small>Finding the evidence first.</small></a></li>
+            <li><a href="#solution"><span>Solution</span><small>Follow-up questions across formats.</small></a></li>
+            <li><a href="#outcome"><span>Outcome</span><small>Offline access after setup.</small></a></li>
+          </ol>
+        </div>
+      </details>
+      <div class="meter">
+        <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Reading position">
+        <span aria-hidden="true">0%</span>
+      </div>
+      <div class="jump">
+        <button type="button" aria-label="Previous section" title="Previous section"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button type="button" aria-label="Next section" title="Next section"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </aside>
     <article class="wrap">
       <div class="case-intro" id="overview">
         <div>
           <a class="back" href="index.html#research"><svg aria-hidden="true"><use href="#right"/></svg> Back to projects</a>
           <p class="eyebrow">Applied AI</p>
           <h1>Multimodal Offline Research Assistant<span>.</span></h1>
-          <p class="lede">Was that detail in the paper, the diagram or the recording?</p>
-          <p>I wanted to be able to ask a question about my files, then go straight to the part that answered it. The whole search had to work on my own computer.</p>
+          <p class="lede">How can researchers search confidential files without uploading them?</p>
+          <p>The research assistant lets users ask questions across papers, diagrams and recordings in a single chat. Both the files and the questions stay on the device.</p>
         </div>
         <div class="facts">
-          <p><strong>3</strong> file types in one search</p>
-          <p><strong>0</strong> cloud calls during a search</p>
+          <h2>How a search works</h2>
+          <ol class="flow">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16q2 0 2 2v10q0 2-2 2H9l-6 4V5q0-2 1-2Zm4 7h.1m4 0h.1m4 0h.1"/></svg>
+              <div><strong>Ask a question</strong><p>Type a question, record it or attach a diagram.</p></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 16l5 5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0"/></svg>
+              <div><strong>Find matching sources</strong><p>The assistant searches a local index of PDFs, images and recordings.</p></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+              <div><strong>Check the answer</strong><p>Read the passages the model used alongside its response.</p></div>
+            </li>
+          </ol>
           <dl>
-            <div><dt>My work</dt><dd>Retrieval and local AI</dd></div>
             <div><dt>Tools</dt><dd>Python, FastAPI, Ollama, ChromaDB</dd></div>
           </dl>
           <div class="project-links">
@@ -111,30 +142,30 @@
       <section id="problem" class="chapter">
         <div>
           <p class="eyebrow">The problem</p>
-          <h2>I remember the idea, not the filename.</h2>
+          <h2>One question can span several files.</h2>
         </div>
         <div class="story">
-          <p>A line from a paper is easy to find if I remember the exact words. It gets harder when the same idea turns up in a diagram, or halfway through a recording. Where would I even start looking?</p>
-          <p>Confidentiality made that question more interesting. I wanted the convenience of asking about everything at once while keeping the files and the questions on my machine.</p>
+          <p>A researcher may remember a finding without knowing which paper reported it or whether it came up in a discussion. Searching each file separately takes time, especially when a recording or diagram holds the key detail.</p>
+          <p>Confidential research adds a constraint. Both the files and the questions need to stay on the device.</p>
         </div>
       </section>
       <section id="approach" class="chapter">
         <div>
-          <p class="eyebrow">My approach</p>
-          <h2>Start with the source.</h2>
+          <p class="eyebrow">The approach</p>
+          <h2>Finding the evidence first.</h2>
         </div>
         <div class="story">
-          <p>I used retrieval-augmented generation (RAG). When I add files to the library, the app builds a local search index. Each question first goes through that index to find relevant material. A model running through Ollama then uses those matches to draft an answer.</p>
-          <p>I kept the source material visible alongside the answer. If a claim looks surprising, I can check the passage that led to it.</p>
+          <p>As files enter the library, the assistant builds a local search index in ChromaDB. For each question, it retrieves relevant material and passes those matches to a language model running locally through Ollama.</p>
+          <p>This approach, called retrieval-augmented generation (RAG), lets readers compare the answer with the passages that informed it.</p>
         </div>
       </section>
       <section id="solution" class="chapter">
         <div>
           <p class="eyebrow">How it works</p>
-          <h2>A conversation across files.</h2>
+          <h2>Follow-up questions across formats.</h2>
         </div>
         <div class="story">
-          <p>I can type a question, record it or attach an image. The chat keeps the context for follow-up questions until I refresh or start a new conversation.</p>
+          <p>Users can type a question, record it or attach an image. The chat retains context until the session ends, so a follow-up can refer to the same papers while bringing in evidence from a recording.</p>
           <div class="conversation">
             <span>Example search</span>
             <p>What do these two papers agree on?</p>
@@ -147,11 +178,11 @@
       <section id="outcome" class="chapter">
         <div>
           <p class="eyebrow">The result</p>
-          <h2>The library stays on my computer.</h2>
+          <h2>Offline access after setup.</h2>
         </div>
         <div class="story">
-          <p>I packaged the assistant for Windows so it can run without a separate Python installation. The first setup still needs an internet connection and enough space for the models. Once those downloads are done, I can disconnect and keep working with the library.</p>
-          <p>For me, the useful part is being able to go back and read the evidence. That's especially important when two sources disagree.</p>
+          <p>The Windows package runs without a separate Python installation. Initial setup requires an internet connection to download the models.</p>
+          <p>After setup, indexing, search and answer generation all run locally. Readers can inspect the original material even when the device is offline.</p>
         </div>
       </section>
       <div class="case-end">
