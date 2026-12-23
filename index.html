@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/prompt.svg" type="image/svg+xml">
   <link rel="preload" href="assets/font/latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/font/font.css">
-  <link rel="stylesheet" href="style.css?v=walkthrough2">
+  <link rel="stylesheet" href="style.css?v=aureus3">
   <script defer src="assets/pickups.js"></script>
   <script defer src="site.js?v=walkthrough2"></script>
   <script defer src="wireframe.js"></script>
@@ -138,13 +138,67 @@
         </article>
         <article id="aureus" class="panel">
           <div class="art desk bullion" aria-hidden="true">
+            <svg class="market-depth" viewBox="0 0 600 480" fill="none">
+              <defs>
+                <linearGradient id="stock-gold" x2="0" y2="1">
+                  <stop stop-color="#fff0b3"/><stop offset="1" stop-color="#c47d2d"/>
+                </linearGradient>
+                <linearGradient id="stock-fade" x2="0" y2="1">
+                  <stop stop-color="#f9b343" stop-opacity=".28"/><stop offset="1" stop-color="#c58418" stop-opacity="0"/>
+                </linearGradient>
+                <pattern id="stock-lines" width="48" height="48" patternUnits="userSpaceOnUse">
+                  <path stroke="#e8b36c" stroke-opacity=".13" d="M48 0H0V48"/>
+                  <circle r="1.4" fill="#ffd991" opacity=".4"/>
+                </pattern>
+              </defs>
+              <path fill="url(#stock-lines)" d="M0 0h600v480H0z"/>
+              <g class="stock-candles" stroke-width="1.5">
+                <g stroke="#ee9455"><path d="M3 318V353M35 283V325M83 192V237M115 165V230M147 151V221M211 138V199M259 98V156M307 63V110M339 59V112M355 94V134M403 50V78M451 1V58M467 28V91M499 33V73M531 5V62M563 -13V39M579 15V69"/><path fill="#7a4222" d="M-1 330h8v13h-8ZM31 301h8v18h-8ZM79 204h8v24h-8ZM111 183h8v30h-8ZM143 175h8v40h-8ZM207 152h8v31h-8ZM255 115h8v24h-8ZM303 74h8v17h-8ZM335 65h8v37h-8ZM351 102h8v21h-8ZM399 56h8v15h-8ZM447 20h8v27h-8ZM463 47h8v26h-8ZM495 42h8v12h-8ZM527 23h8v25h-8ZM559 11h8v18h-8ZM575 29h8v23h-8Z"/></g>
+                <g stroke="#ffd581"><path d="M19 293V356M51 243V329M67 180V273M99 159V234M131 168V229M163 180V235M179 142V207M195 134V181M227 120V201M243 100V148M275 79V152M291 64V110M323 46V98M371 84V133M387 41V104M419 40V83M435 -1V63M483 34V85M515 16V60M547 -8V54M595 7V67"/><path fill="url(#stock-gold)" d="M15 301h8v42h-8ZM47 262h8v57h-8ZM63 204h8v58h-8ZM95 183h8v45h-8ZM127 175h8v38h-8ZM159 192h8v23h-8ZM175 163h8v29h-8ZM191 152h8v11h-8ZM223 136h8v47h-8ZM239 115h8v21h-8ZM271 96h8v43h-8ZM287 74h8v22h-8ZM319 65h8v26h-8ZM367 95h8v28h-8ZM383 56h8v39h-8ZM415 49h8v22h-8ZM431 20h8v29h-8ZM479 42h8v31h-8ZM511 23h8v31h-8ZM543 11h8v37h-8ZM591 31h8v21h-8Z"/></g>
+              </g>
+              <path class="depth-guide" d="M0 93H600M513 0V480" stroke="#ffdb9e" stroke-dasharray="3 6" opacity=".48"/>
+              <g class="depth-profile">
+                <path stroke="#eab55c" stroke-width="7" opacity=".32" d="M0 480v-48M10 480v-31M20 480v-51M30 480v-15M40 480v-42M50 480v-46M60 480v-21M70 480v-14M80 480v-41M90 480v-35M100 480v-48M110 480v-19M120 480v-40M130 480v-21M140 480v-52M150 480v-22M160 480v-15M170 480v-41M180 480v-12M190 480v-46M200 480v-38M210 480v-28M220 480v-39M230 480v-24M240 480v-20M250 480v-39M260 480v-19M270 480v-44M280 480v-16M290 480v-18M300 480v-17M310 480v-30M320 480v-27M330 480v-25M340 480v-18M350 480v-9M360 480v-14M370 480v-20M380 480v-43M390 480v-11M400 480v-21M410 480v-10M420 480v-13M430 480v-48M440 480v-14M450 480v-13M460 480v-36M470 480v-42M480 480v-36M490 480v-29M500 480v-24M510 480v-49M520 480v-20M530 480v-15M540 480v-27M550 480v-18M560 480v-25M570 480v-41M580 480v-11M590 480v-12M600 480v-36"/>
+              </g>
+            </svg>
+            <span class="market-brand">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 2 2 22H22Z" stroke="url(#stock-gold)" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M12 6 6 18H18Z" fill="url(#stock-gold)" opacity=".25"/>
+                <circle cx="12" cy="14" r="2.5" fill="url(#stock-gold)"/>
+              </svg>
+              Aureus <span>Terminal</span>
+            </span>
             <span class="laptop">
               <span class="lid"><span class="display">
                 <img class="showing" loading="lazy" src="assets/aureus/markets.webp" width="1440" height="900" alt="">
+                <img class="news-screen" loading="lazy" src="assets/aureus/business.webp" width="1440" height="900" alt="">
                 <img class="cycle" loading="lazy" src="assets/aureus/console.webp" width="1440" height="900" alt="">
                 <span class="quote-strip"></span>
               </span></span>
               <span class="base"></span>
+            </span>
+            <span class="market-cards">
+              <span class="metal-quote">
+                <span class="metal-label">Gold <span>USD/oz</span></span>
+                <span class="metal-value">$3,603.49</span>
+                <span class="metal-change">+0.82%</span>
+                <svg viewBox="0 0 110 52" fill="none">
+                  <path d="M4 40 24 25 44 33 64 15 84 23 104 10V52H4Z" fill="url(#stock-fade)"/>
+                  <path d="M4 40 24 25 44 33 64 15 84 23 104 10" stroke="#cf954a" opacity=".5" stroke-width="2.8" stroke-linejoin="round"/>
+                  <path class="metal-trace" d="M4 40 24 25 44 33 64 15 84 23 104 10" stroke="#ffda80" stroke-width="2.8" stroke-linejoin="round" pathLength="1"/>
+                  <circle class="metal-tick" fill="#ffda80" cx="104" cy="10" r="4"/>
+                </svg>
+              </span>
+              <span class="news-quote">
+                <span class="metal-label">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path stroke="currentColor" stroke-width="1.8" d="M6 8H3V19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V3H7v16a2 2 0 0 1-2 2M11 7h6M11 11h6M11 15h4"/>
+                  </svg>
+                  Business news
+                </span>
+                <span>US tariffs and exemptions for Indian exports</span>
+              </span>
             </span>
           </div>
           <p class="domain">Financial technology</p>

@@ -837,16 +837,62 @@ html:has(.reader) { scroll-padding-bottom:90px; }
 }
 
 /* Aureus keeps the gold and ink colors of the terminal. */
-.bullion { background:radial-gradient(ellipse at 54% 40%,#846039,#51371f 50%,#211911); }
-.bullion::before {
+.screen-stage.bullion { background:radial-gradient(ellipse at 54% 40%,#846039,#51371f 50%,#211911); }
+.screen-stage.bullion::before {
   background-image:linear-gradient(#ecd2a627 1px,transparent 1px),linear-gradient(90deg,#ecd2a627 1px,transparent 1px);
   background-size:6cqw 6cqw; mask-image:linear-gradient(#000,#0005,#000);
 }
-.bullion::after {
+.screen-stage.bullion::after {
   content:""; position:absolute; inset:5% -1%; z-index:-1; background:#efc0789e;
   clip-path:polygon(0 80%,9% 68%,12% 72%,21% 45%,34% 60%,55% 21%,68% 34%,76% 17%,83% 36%,92% 29%,96% 31%,100% 12%,100% 13%,96% 32%,92% 30%,83% 37%,76% 18%,68% 35%,55% 22%,34% 61%,21% 46%,12% 73%,9% 69%,0 81%);
 }
-.panel .bullion .laptop { transform:perspective(1200px) rotateY(10deg) rotateX(6deg) rotateZ(5deg); }
+/* Keep the sample gold quote readable outside the laptop at card size. */
+.art.bullion {
+  background:radial-gradient(ellipse at 56% 56%,#aa6c2c 0%,#593510 37%,#231b12 66%,#121214 93%);
+  box-shadow:inset 0 0 0 1px #feca740d;
+}
+.art.bullion::before { content:none; }
+.art.bullion svg { scale:1; }
+.bullion .market-depth { position:absolute; inset:0; opacity:.74; }
+.market-brand {
+  display:flex; position:absolute; top:6.8%; left:6%; align-items:center;
+  color:#fffaef; font-size:3.5cqw; line-height:1; text-transform:uppercase; font-weight:750; letter-spacing:.04em;
+}
+.market-brand span { margin-left:.7em; color:#e9c894; font-weight:500; font-size:2.18cqw; letter-spacing:.11em; }
+.art .market-brand svg { width:4.6cqw; height:4.6cqw; margin-right:1.7cqw; }
+.panel .bullion .laptop {
+  width:88%; left:-3.1%; top:.6%;
+  transform:perspective(170cqw) rotateY(14deg) rotateX(7deg) rotateZ(-5deg);
+}
+.market-cards { position:absolute; bottom:7.3%; right:5%; width:44%; display:grid; transition:transform .5s; }
+.metal-quote,.news-quote {
+  display:grid; position:relative; grid-area:1/1; align-content:center; padding:2.45cqw 2.8cqw;
+  background:linear-gradient(125deg,#24201c 0%,#141313 60%,#211b15);
+  border:1px solid #dba965a1; border-radius:2cqw; color:#fff8e9;
+  box-shadow:0 2cqw 5cqw #06030099,inset 0 1px 0 #ffe5bc26;
+  line-height:1.2; gap:.8cqw;
+}
+.metal-label { display:flex; gap:1.15cqw; align-items:center; color:#ffda8a; font-weight:600; font-size:2.8cqw; }
+.metal-label span { color:#c1b6a4; font:2.1cqw var(--mono); }
+.metal-value { font-weight:600; font-size:4.1cqw; letter-spacing:-.04em; }
+.metal-change { font:2.5cqw var(--mono); color:#65deb0; }
+.art .metal-quote svg { position:absolute; width:38%; height:auto; right:5%; top:32%; }
+@media(prefers-reduced-motion:no-preference) {
+  .bullion.playing .market-cards { animation:float-quote 6s ease-in-out infinite; }
+  .bullion.playing .metal-trace { stroke-dasharray:1; animation:price-trace 4.5s infinite; }
+  .bullion.playing .metal-tick { animation:price-tick 4.5s infinite; }
+  .bullion.playing .stock-candles { animation:depth-pan 14s ease-in-out alternate infinite; }
+  .bullion.playing .depth-profile { transform-origin:bottom; animation:volumes 4s ease-in-out alternate infinite; }
+  .panel:hover .bullion .laptop { transform:perspective(170cqw) rotateY(4deg) rotateX(3deg) rotateZ(-2deg) scale(1.03); }
+  .panel:hover .market-cards { transform:translate(-2%,-3%) scale(1.06); }
+}
+.news-quote { opacity:0; font-size:3.07cqw; font-weight:550; text-wrap:balance; }
+.art .news-quote svg { width:3.2cqw; height:3.2cqw; }
+@keyframes depth-pan { from { transform:translateX(-3%) scaleX(1.06); } to { transform:translateX(0) scaleX(1.06); } }
+@keyframes volumes { 0% { transform:scaleY(.48); } 65% { transform:scaleY(1.14); } }
+@keyframes float-quote { 50% { translate:0 -1.2cqw; } }
+@keyframes price-trace { 0% { stroke-dashoffset:1; opacity:.3; } 42%,96% { stroke-dashoffset:0; opacity:1; } 100% { opacity:0; } }
+@keyframes price-tick { 0%,40%,100% { opacity:0; } 43%,74%,95% { opacity:1; } 60%,84% { opacity:.4; } }
 .bullion .laptop { filter:drop-shadow(0 1.7cqw 1.6cqw #190b00a6); }
 .quote-strip { display:none; position:absolute; z-index:3; inset:0 0 auto; height:5.3%; background:#09090d; }
 .quote-strip::before,.quote-strip::after {
@@ -871,10 +917,14 @@ html:has(.reader) { scroll-padding-bottom:90px; }
   .demo-hint > span:first-child { display:none; }
 }
 @media(prefers-reduced-motion:no-preference) {
-  .panel:hover .bullion .laptop { transform:perspective(1200px) rotateY(3deg) rotateX(2deg) rotateZ(1deg) scale(1.025); }
   .art.playing .cycle { z-index:4; animation:screen-loop 9s infinite; transform:none; }
   .art.playing .query span { animation:repeat-query 9s steps(47) infinite; }
-  .art.bullion.playing .quote-strip { display:block; animation:screen-loop 9s infinite; z-index:5; }
+  .art.bullion.playing { --sequence:13.5s; }
+  .art.bullion.playing .news-screen { z-index:3; transform:none; animation:news-screen var(--sequence) infinite; }
+  .art.bullion.playing :is(.cycle,.quote-strip) { animation:terminal-screen var(--sequence) infinite; }
+  .art.bullion.playing .quote-strip { display:block; z-index:5; }
+  .bullion.playing .news-quote { animation:story-in var(--sequence) infinite; }
+  .bullion.playing .metal-quote { animation:quote-out var(--sequence) infinite; }
   .station.playing img { animation:rise .78s var(--delay) both, drifting 5s .8s ease-in-out infinite; }
   .station.playing img+img { animation-delay:.12s,2s; }
   .in-view .quote-strip::before,.in-view .quote-strip::after,.playing .quote-strip::before,.playing .quote-strip::after { animation:quotes 12s linear infinite; }
@@ -888,6 +938,22 @@ html:has(.reader) { scroll-padding-bottom:90px; }
   .screens.paused .display::after,.screens.paused .display * { animation:none; }
 }
 @keyframes drifting { 50% { translate:0 -3%; } }
+@keyframes news-screen {
+  0%,29%,70%,100% { opacity:1; clip-path:inset(0 100% 0 0); }
+  33%,66% { opacity:1; clip-path:inset(0); }
+}
+@keyframes terminal-screen {
+  0%,62%,100% { opacity:1; clip-path:inset(0 100% 0 0); }
+  66%,96% { opacity:1; clip-path:inset(0); }
+}
+@keyframes story-in {
+  0%,31%,66%,100% { opacity:0; transform:translateY(9%); }
+  34%,63% { opacity:1; transform:none; }
+}
+@keyframes quote-out {
+  0%,29%,68%,100% { opacity:1; transform:none; }
+  31%,66% { opacity:0; transform:translateY(-9%); }
+}
 @keyframes screen-loop { 0%,44%,100% { opacity:1; clip-path:inset(0 100% 0 0); } 50%,94% { opacity:1; clip-path:inset(0); } }
 @keyframes repeat-query { 0%,9% { max-width:0; } 34%,89% { max-width:67%; } 90%,100% { max-width:0; } }
 @keyframes quotes { to { transform:translateX(-100%); } }
