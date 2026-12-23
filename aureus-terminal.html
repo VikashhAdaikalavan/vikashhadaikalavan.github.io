@@ -9,8 +9,8 @@
   <link rel="icon" href="assets/prompt.svg" type="image/svg+xml">
   <link rel="preload" href="assets/font/latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/font/font.css">
-  <link rel="stylesheet" href="style.css?v=devices1">
-  <script defer src="site.js?v=devices1"></script>
+  <link rel="stylesheet" href="style.css?v=walkthrough2">
+  <script defer src="site.js?v=walkthrough2"></script>
 
 </head>
 <body id="top" class="study">
@@ -61,6 +61,7 @@
           <p>Jump to section</p>
           <ol>
             <li><a href="#overview" aria-current="location"><span>Overview</span><small>Project overview</small></a></li>
+            <li><a href="#screenshots"><span>Demo</span><small>From markets to a news summary</small></a></li>
             <li><a href="#problem"><span>Problem</span><small>Prices and news are often in separate places.</small></a></li>
             <li><a href="#approach"><span>Approach</span><small>A watchlist that stays in view.</small></a></li>
             <li><a href="#solution"><span>Solution</span><small>One feed for the dashboard and email.</small></a></li>
@@ -110,10 +111,52 @@
           </div>
         </div>
       </div>
-      <div class="case-banner"><div class="art market" aria-hidden="true"><div class="ticker"><span>Au</span><span>Ag</span><span>Pt</span><span>Pd</span></div><svg viewBox="0 0 640 400">
-      <g><g class="candle" style="--i:0" stroke="#ffe6a6" stroke-width="2"><path d="M45 212v76"/><path stroke-width="13" d="M45 230v36"/></g><g class="candle" style="--i:1" stroke="#ed9859" stroke-width="2"><path d="M74 242v84"/><path stroke-width="13" d="M74 260v43"/></g><g class="candle" style="--i:2" stroke="#ffe6a6" stroke-width="2"><path d="M103 197v92"/><path stroke-width="13" d="M103 215v50"/></g><g class="candle" style="--i:3" stroke="#ffe6a6" stroke-width="2"><path d="M132 149v100"/><path stroke-width="13" d="M132 167v57"/></g><g class="candle" style="--i:4" stroke="#ffe6a6" stroke-width="2"><path d="M161 155v76"/><path stroke-width="13" d="M161 173v36"/></g><g class="candle" style="--i:5" stroke="#ed9859" stroke-width="2"><path d="M190 122v84"/><path stroke-width="13" d="M190 140v43"/></g><g class="candle" style="--i:6" stroke="#ffe6a6" stroke-width="2"><path d="M219 144v92"/><path stroke-width="13" d="M219 162v50"/></g><g class="candle" style="--i:7" stroke="#ffe6a6" stroke-width="2"><path d="M248 170v100"/><path stroke-width="13" d="M248 188v57"/></g><g class="candle" style="--i:8" stroke="#ed9859" stroke-width="2"><path d="M277 218v76"/><path stroke-width="13" d="M277 236v36"/></g><g class="candle" style="--i:9" stroke="#ed9859" stroke-width="2"><path d="M306 180v84"/><path stroke-width="13" d="M306 198v43"/></g><g class="candle" style="--i:10" stroke="#ffe6a6" stroke-width="2"><path d="M335 185v92"/><path stroke-width="13" d="M335 203v50"/></g><g class="candle" style="--i:11" stroke="#ffe6a6" stroke-width="2"><path d="M364 146v100"/><path stroke-width="13" d="M364 164v57"/></g><g class="candle" style="--i:12" stroke="#ffe6a6" stroke-width="2"><path d="M393 160v76"/><path stroke-width="13" d="M393 178v36"/></g><g class="candle" style="--i:13" stroke="#ed9859" stroke-width="2"><path d="M422 108v84"/><path stroke-width="13" d="M422 126v43"/></g><g class="candle" style="--i:14" stroke="#ffe6a6" stroke-width="2"><path d="M451 133v92"/><path stroke-width="13" d="M451 151v50"/></g><g class="candle" style="--i:15" stroke="#ffe6a6" stroke-width="2"><path d="M480 112v100"/><path stroke-width="13" d="M480 130v57"/></g><g class="candle" style="--i:16" stroke="#ffe6a6" stroke-width="2"><path d="M509 95v76"/><path stroke-width="13" d="M509 113v36"/></g><g class="candle" style="--i:17" stroke="#ed9859" stroke-width="2"><path d="M538 109v84"/><path stroke-width="13" d="M538 127v43"/></g><g class="candle" style="--i:18" stroke="#ffe6a6" stroke-width="2"><path d="M567 71v92"/><path stroke-width="13" d="M567 89v50"/></g><g class="candle" style="--i:19" stroke="#ffe6a6" stroke-width="2"><path d="M596 44v100"/><path stroke-width="13" d="M596 62v57"/></g></g>
-      <path class="ink" d="M0 342Q100 242 153 245T268 261T435 210T650 118" pathLength="1"/>
-    </svg></div></div>
+      <section class="screens terminal-demo" id="screenshots" aria-label="Aureus Terminal walkthrough">
+        <div class="demo-pin">
+          <div class="demo-hint"><span>Simulation</span><button type="button" class="playback">Pause</button><span><span class="scroll-hint">Scroll or </span>tap to advance</span></div>
+          <div class="screen-stage desk bullion">
+            <button type="button" class="screen-view" aria-label="Next step">
+              <span class="laptop">
+              <span class="lid"><span class="display">
+                  <img class="showing" src="assets/aureus/console.webp" width="1440" height="900" alt="Aureus Terminal and its stock and commodity ticker.">
+                  <img aria-hidden="true" src="assets/aureus/markets.webp" width="1440" height="900" alt="Five stock charts beside the watchlist for gold, silver, platinum and palladium.">
+                  <img aria-hidden="true" src="assets/aureus/business.webp" width="1440" height="900" alt="A news feed filtered to business headlines.">
+                  <img aria-hidden="true" src="assets/aureus/summary.webp" width="1440" height="900" alt="The article summary and original lead with a link to the source.">
+                <span class="quote-strip" aria-hidden="true"></span><span class="quote-focus" aria-hidden="true"></span><span class="pointer" aria-hidden="true"></span></span></span>
+              <span class="base"></span>
+            </span>
+            </button>
+          </div>
+          <div class="demo-caption">
+            <p>Open the console from the terminal home screen.</p>
+            <p>Compare five stocks and check precious metal prices in the watchlist.</p>
+            <p>Filter the news feed to business stories. The metals stay in view.</p>
+            <p>Compare a summary with the opening lines of the article or follow the source link.</p>
+          </div>
+          <div class="screen-bar">
+            <div class="screen-choices" role="group" aria-label="Select a demo step">
+              <a href="assets/aureus/console.webp" aria-current="true">Terminal</a>
+              <a href="assets/aureus/markets.webp">Markets</a>
+              <a href="assets/aureus/business.webp">Business news</a>
+              <a href="assets/aureus/summary.webp">Summary</a>
+            </div>
+            <a class="enlarge" aria-label="Expand screenshot" href="assets/aureus/console.webp" aria-haspopup="dialog">Expand <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></a>
+          </div>
+        </div>
+        <dialog class="viewer" aria-labelledby="screen-title">
+          <div class="viewer-bar">
+            <strong id="screen-title" aria-live="polite">Terminal</strong>
+            <button type="button" aria-label="Previous screenshot"><svg aria-hidden="true"><use href="#right"/></svg></button>
+            <button type="button" aria-label="Next screenshot"><svg aria-hidden="true"><use href="#right"/></svg></button>
+            <button type="button" aria-label="Zoom in" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="plus" d="M10 7v6"/></svg></button>
+            <a href="assets/aureus/console.webp" target="_blank" rel="noopener" aria-label="Open original image in a new tab" title="Open original image"><svg aria-hidden="true"><use href="#external"/></svg></a>
+            <button type="button" aria-label="Close screenshot" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+          </div>
+          <div class="zoom-area" tabindex="0" aria-label="Screenshot">
+            <img src="assets/aureus/console.webp" width="1440" height="900" alt="Aureus Terminal and its stock and commodity ticker.">
+          </div>
+        </dialog>
+      </section>
       <section id="problem" class="chapter">
         <div>
           <p class="eyebrow">The problem</p>
@@ -130,7 +173,7 @@
           <h2>A watchlist that stays in view.</h2>
         </div>
         <div class="story">
-          <p>The sidebar keeps gold, silver, platinum and palladium prices visible while the main chart updates for the selected stock.</p>
+          <p>The sidebar keeps gold, silver, platinum and palladium prices visible alongside a chart for each stock on the list.</p>
           <p>A separate process collects articles with Scrapy, summarises them locally with DistilBART and stores the results in SQLite. Opening the dashboard doesn't start a new round of article processing.</p>
         </div>
       </section>

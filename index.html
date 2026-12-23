@@ -9,8 +9,9 @@
   <link rel="icon" href="assets/prompt.svg" type="image/svg+xml">
   <link rel="preload" href="assets/font/latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/font/font.css">
-  <link rel="stylesheet" href="style.css?v=devices1">
-  <script defer src="site.js?v=devices1"></script>
+  <link rel="stylesheet" href="style.css?v=walkthrough2">
+  <script defer src="assets/pickups.js"></script>
+  <script defer src="site.js?v=walkthrough2"></script>
   <script defer src="wireframe.js"></script>
 </head>
 <body id="top" class="index">
@@ -110,7 +111,7 @@
         <article id="research" class="panel">
           <div class="art desk" aria-hidden="true">
             <span class="laptop">
-              <span class="lid"><span class="display"><img loading="lazy" class="showing" src="assets/research/dark-workspace.png" width="2880" height="1800" alt=""><span class="query" aria-hidden="true"><span>How did the glacier change between 2015 and 2025?</span></span></span></span>
+              <span class="lid"><span class="display"><img loading="lazy" class="showing" src="assets/research/dark-workspace.png" width="2880" height="1800" alt=""><img class="cycle" loading="lazy" src="assets/research/research-and-sources.png" width="2880" height="1800" alt=""><span class="query" aria-hidden="true"><span>How did the glacier change between 2015 and 2025?</span></span></span></span>
               <span class="base"></span>
             </span>
           </div>
@@ -136,10 +137,16 @@
           </div>
         </article>
         <article id="aureus" class="panel">
-          <div class="art market" aria-hidden="true"><div class="ticker"><span>Au</span><span>Ag</span><span>Pt</span><span>Pd</span></div><svg viewBox="0 0 640 400">
-      <g><g class="candle" style="--i:0" stroke="#ffe6a6" stroke-width="2"><path d="M45 212v76"/><path stroke-width="13" d="M45 230v36"/></g><g class="candle" style="--i:1" stroke="#ed9859" stroke-width="2"><path d="M74 242v84"/><path stroke-width="13" d="M74 260v43"/></g><g class="candle" style="--i:2" stroke="#ffe6a6" stroke-width="2"><path d="M103 197v92"/><path stroke-width="13" d="M103 215v50"/></g><g class="candle" style="--i:3" stroke="#ffe6a6" stroke-width="2"><path d="M132 149v100"/><path stroke-width="13" d="M132 167v57"/></g><g class="candle" style="--i:4" stroke="#ffe6a6" stroke-width="2"><path d="M161 155v76"/><path stroke-width="13" d="M161 173v36"/></g><g class="candle" style="--i:5" stroke="#ed9859" stroke-width="2"><path d="M190 122v84"/><path stroke-width="13" d="M190 140v43"/></g><g class="candle" style="--i:6" stroke="#ffe6a6" stroke-width="2"><path d="M219 144v92"/><path stroke-width="13" d="M219 162v50"/></g><g class="candle" style="--i:7" stroke="#ffe6a6" stroke-width="2"><path d="M248 170v100"/><path stroke-width="13" d="M248 188v57"/></g><g class="candle" style="--i:8" stroke="#ed9859" stroke-width="2"><path d="M277 218v76"/><path stroke-width="13" d="M277 236v36"/></g><g class="candle" style="--i:9" stroke="#ed9859" stroke-width="2"><path d="M306 180v84"/><path stroke-width="13" d="M306 198v43"/></g><g class="candle" style="--i:10" stroke="#ffe6a6" stroke-width="2"><path d="M335 185v92"/><path stroke-width="13" d="M335 203v50"/></g><g class="candle" style="--i:11" stroke="#ffe6a6" stroke-width="2"><path d="M364 146v100"/><path stroke-width="13" d="M364 164v57"/></g><g class="candle" style="--i:12" stroke="#ffe6a6" stroke-width="2"><path d="M393 160v76"/><path stroke-width="13" d="M393 178v36"/></g><g class="candle" style="--i:13" stroke="#ed9859" stroke-width="2"><path d="M422 108v84"/><path stroke-width="13" d="M422 126v43"/></g><g class="candle" style="--i:14" stroke="#ffe6a6" stroke-width="2"><path d="M451 133v92"/><path stroke-width="13" d="M451 151v50"/></g><g class="candle" style="--i:15" stroke="#ffe6a6" stroke-width="2"><path d="M480 112v100"/><path stroke-width="13" d="M480 130v57"/></g><g class="candle" style="--i:16" stroke="#ffe6a6" stroke-width="2"><path d="M509 95v76"/><path stroke-width="13" d="M509 113v36"/></g><g class="candle" style="--i:17" stroke="#ed9859" stroke-width="2"><path d="M538 109v84"/><path stroke-width="13" d="M538 127v43"/></g><g class="candle" style="--i:18" stroke="#ffe6a6" stroke-width="2"><path d="M567 71v92"/><path stroke-width="13" d="M567 89v50"/></g><g class="candle" style="--i:19" stroke="#ffe6a6" stroke-width="2"><path d="M596 44v100"/><path stroke-width="13" d="M596 62v57"/></g></g>
-      <path class="ink" d="M0 342Q100 242 153 245T268 261T435 210T650 118" pathLength="1"/>
-    </svg></div>
+          <div class="art desk bullion" aria-hidden="true">
+            <span class="laptop">
+              <span class="lid"><span class="display">
+                <img class="showing" loading="lazy" src="assets/aureus/markets.webp" width="1440" height="900" alt="">
+                <img class="cycle" loading="lazy" src="assets/aureus/console.webp" width="1440" height="900" alt="">
+                <span class="quote-strip"></span>
+              </span></span>
+              <span class="base"></span>
+            </span>
+          </div>
           <p class="domain">Financial technology</p>
           <h3><a href="aureus-terminal.html">Aureus Terminal</a></h3>
           <p class="excerpt"><strong>What was happening in the market when a stock price moved?</strong> Aureus Terminal brings stock charts, precious metal prices and locally generated news summaries into one dashboard.</p>
@@ -149,42 +156,10 @@
           </div>
         </article>
         <article id="taxi" class="panel">
-          <div class="art city" aria-hidden="true">
-            <svg viewBox="0 -132 640 512">
-              <defs>
-                <pattern id="streets" width="92" height="46" patternUnits="userSpaceOnUse">
-                  <path d="M0 0 92 46M0 46 92 0" stroke="#7caffd" opacity=".28"/>
-                </pattern>
-              </defs>
-              <path fill="url(#streets)" d="M-110 -132h860v512h-860z"/>
-              <g stroke="#80b6ff" stroke-width="1.15">
-                <g transform="translate(230 92)"><g class="tower" style="--i:0"><path fill="#224984" d="M-32 -16 0 0v-37l-32 -16Z"/><path fill="#132b52" d="M0 0 32 -16v-37l-32 16Z"/><path fill="#407ccc" d="M0 -37l-32 -16 32 -16 32 16Z"/></g></g>
-                <g transform="translate(322 92)"><g class="tower" style="--i:1"><path fill="#224984" d="M-32 -16 0 0v-52l-32 -16Z"/><path fill="#132b52" d="M0 0 32 -16v-52l-32 16Z"/><path fill="#407ccc" d="M0 -52l-32 -16 32 -16 32 16Z"/></g></g>
-                <g transform="translate(414 92)"><g class="tower" style="--i:2"><path fill="#224984" d="M-32 -16 0 0v-36l-32 -16Z"/><path fill="#132b52" d="M0 0 32 -16v-36l-32 16Z"/><path fill="#407ccc" d="M0 -36l-32 -16 32 -16 32 16Z"/></g></g>
-                <g transform="translate(184 115)"><g class="tower" style="--i:3"><path fill="#224984" d="M-32 -16 0 0v-67l-32 -16Z"/><path fill="#132b52" d="M0 0 32 -16v-67l-32 16Z"/><path fill="#407ccc" d="M0 -67l-32 -16 32 -16 32 16Z"/></g></g>
-                <g transform="translate(276 115)"><g class="tower" style="--i:4"><path fill="#224984" d="M-32 -16 0 0v-95l-32 -16Z"/><path fill="#132b52" d="M0 0 32 -16v-95l-32 16Z"/><path fill="#407ccc" d="M0 -95l-32 -16 32 -16 32 16Z"/></g></g>
-                <g transform="translate(368 115)"><g class="tower" style="--i:5"><path fill="#224984" d="M-32 -16 0 0v-36l-32 -16Z"/><path fill="#132b52" d="M0 0 32 -16v-36l-32 16Z"/><path fill="#407ccc" d="M0 -36l-32 -16 32 -16 32 16Z"/></g></g>
-                <g transform="translate(460 115)"><g class="tower" style="--i:6"><path fill="#224984" d="M-32 -16 0 0v-68l-32 -16Z"/><path fill="#132b52" d="M0 0 32 -16v-68l-32 16Z"/><path fill="#407ccc" d="M0 -68l-32 -16 32 -16 32 16Z"/></g></g>
-                <g transform="translate(138 138)"><g class="tower" style="--i:0"><path fill="#224984" d="M-32 -16 0 0v-26l-32 -16Z"/><path fill="#132b52" d="M0 0 32 -16v-26l-32 16Z"/><path fill="#407ccc" d="M0 -26l-32 -16 32 -16 32 16Z"/></g></g>
-                <g transform="translate(230 138)"><g class="tower" style="--i:1"><path fill="#224984" d="M-32 -16 0 0v-72l-32 -16Z"/><path fill="#132b52" d="M0 0 32 -16v-72l-32 16Z"/><path fill="#407ccc" d="M0 -72l-32 -16 32 -16 32 16Z"/></g></g>
-                <g transform="translate(322 138)"><g class="tower" style="--i:2"><path fill="#224984" d="M-32 -16 0 0v-49l-32 -16Z"/><path fill="#132b52" d="M0 0 32 -16v-49l-32 16Z"/><path fill="#407ccc" d="M0 -49l-32 -16 32 -16 32 16Z"/></g></g>
-                <g transform="translate(414 138)"><g class="tower" style="--i:3"><path fill="#224984" d="M-32 -16 0 0v-99l-32 -16Z"/><path fill="#132b52" d="M0 0 32 -16v-99l-32 16Z"/><path fill="#407ccc" d="M0 -99l-32 -16 32 -16 32 16Z"/></g></g>
-                <g transform="translate(506 138)"><g class="tower" style="--i:4"><path fill="#224984" d="M-32 -16 0 0v-36l-32 -16Z"/><path fill="#132b52" d="M0 0 32 -16v-36l-32 16Z"/><path fill="#407ccc" d="M0 -36l-32 -16 32 -16 32 16Z"/></g></g>
-                <g transform="translate(184 161)"><g class="tower" style="--i:5"><path fill="#224984" d="M-32 -16 0 0v-36l-32 -16Z"/><path fill="#132b52" d="M0 0 32 -16v-36l-32 16Z"/><path fill="#407ccc" d="M0 -36l-32 -16 32 -16 32 16Z"/></g></g>
-                <g transform="translate(276 161)"><g class="tower" style="--i:6"><path fill="#224984" d="M-32 -16 0 0v-57l-32 -16Z"/><path fill="#132b52" d="M0 0 32 -16v-57l-32 16Z"/><path fill="#407ccc" d="M0 -57l-32 -16 32 -16 32 16Z"/></g></g>
-                <g transform="translate(460 161)"><g class="tower" style="--i:0"><path fill="#224984" d="M-32 -16 0 0v-40l-32 -16Z"/><path fill="#132b52" d="M0 0 32 -16v-40l-32 16Z"/><path fill="#407ccc" d="M0 -40l-32 -16 32 -16 32 16Z"/></g></g>
-                <g transform="translate(138 184)"><g class="tower" style="--i:1"><path fill="#224984" d="M-32 -16 0 0v-55l-32 -16Z"/><path fill="#132b52" d="M0 0 32 -16v-55l-32 16Z"/><path fill="#407ccc" d="M0 -55l-32 -16 32 -16 32 16Z"/></g></g>
-                <g transform="translate(230 184)"><g class="tower" style="--i:2"><path fill="#224984" d="M-32 -16 0 0v-32l-32 -16Z"/><path fill="#132b52" d="M0 0 32 -16v-32l-32 16Z"/><path fill="#407ccc" d="M0 -32l-32 -16 32 -16 32 16Z"/></g></g>
-                <g transform="translate(368 207)"><g class="tower" style="--i:3"><path fill="#224984" d="M-32 -16 0 0v-41l-32 -16Z"/><path fill="#132b52" d="M0 0 32 -16v-41l-32 16Z"/><path fill="#407ccc" d="M0 -41l-32 -16 32 -16 32 16Z"/></g></g>
-                <g transform="translate(414 184)"><g class="tower" style="--i:4"><path fill="#224984" d="M-32 -16 0 0v-69l-32 -16Z"/><path fill="#132b52" d="M0 0 32 -16v-69l-32 16Z"/><path fill="#407ccc" d="M0 -69l-32 -16 32 -16 32 16Z"/></g></g>
-                <g transform="translate(506 184)"><g class="tower" style="--i:5"><path fill="#224984" d="M-32 -16 0 0v-24l-32 -16Z"/><path fill="#132b52" d="M0 0 32 -16v-24l-32 16Z"/><path fill="#407ccc" d="M0 -24l-32 -16 32 -16 32 16Z"/></g></g>
-                <g transform="translate(322 230)"><g class="tower" style="--i:6"><path fill="#224984" d="M-32 -16 0 0v-36l-32 -16Z"/><path fill="#132b52" d="M0 0 32 -16v-36l-32 16Z"/><path fill="#407ccc" d="M0 -36l-32 -16 32 -16 32 16Z"/></g></g>
-                <g transform="translate(460 207)"><g class="tower" style="--i:0"><path fill="#224984" d="M-32 -16 0 0v-42l-32 -16Z"/><path fill="#132b52" d="M0 0 32 -16v-42l-32 16Z"/><path fill="#407ccc" d="M0 -42l-32 -16 32 -16 32 16Z"/></g></g>
-                <g transform="translate(276 207)"><g class="tower" style="--i:1"><path fill="#224984" d="M-32 -16 0 0v-26l-32 -16Z"/><path fill="#132b52" d="M0 0 32 -16v-26l-32 16Z"/><path fill="#407ccc" d="M0 -26l-32 -16 32 -16 32 16Z"/></g></g>
-              </g>
-              <path class="taxi-line" pathLength="1" d="M92 207 138 184 230 230 368 161 414 184 552 115"/>
-              <g fill="#ffdc76"><circle cx="92" cy="207" r="6"/><circle cx="552" cy="115" r="6"/></g>
-            </svg>
+          <div class="art atlas" aria-hidden="true">
+            <canvas width="896" height="896"></canvas>
+            <div class="map-stamp">NYC<br><span class="clock">6 pm</span></div>
+            <div class="hour-bars" aria-hidden="true"></div>
           </div>
           <p class="domain">Data science</p>
           <h3><a href="nyc-taxi.html">NYC Taxi Trip Analysis</a></h3>
