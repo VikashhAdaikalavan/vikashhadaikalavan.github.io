@@ -412,3 +412,63 @@ function enableWheelGlide() {
   sync();
 }
 enableWheelGlide();
+
+const gallery = document.querySelector('.screens');
+if (gallery) {
+  const choices = [...gallery.querySelectorAll('.screen-choices a')];
+  const preview = gallery.querySelector('.screen-view');
+  const expand = gallery.querySelector('.enlarge');
+  const viewer = gallery.querySelector('.viewer');
+  const area = viewer.querySelector('.zoom-area');
+  const [previous, next, zoom, close] = viewer.querySelectorAll('button');
+  let index = 0;
+
+  function setZoom(on, x = .5, y = .5) {
+    area.classList.toggle('zoomed', on);
+    zoom.setAttribute('aria-pressed', String(on));
+    zoom.setAttribute('aria-label', on ? 'Zoom out' : 'Zoom in');
+    if (on) {
+      area.scrollLeft = area.scrollWidth*x - area.clientWidth/2;
+      area.scrollTop = area.scrollHeight*y - area.clientHeight/2;
+      area.focus({preventScroll:true});
+    }
+  }
+  function select(i) {
+    index = (i + choices.length) % choices.length;
+    const choice = choices[index];
+    choices.forEach(a => {
+      if (a === choice) a.setAttribute('aria-current','true');
+      else a.removeAttribute('aria-current');
+    });
+    viewer.querySelector('strong').textContent = choice.textContent;
+    viewer.querySelector('a').href = preview.href = expand.href = choice.href;
+    for (const img of gallery.querySelectorAll('img')) {
+      img.alt = choice.dataset.alt;
+      img.src = choice.href;
+    }
+    setZoom(false);
+  }
+  for (const link of gallery.querySelectorAll('a:not([target])')) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
+      event.preventDefault();
+      if (link === preview || link === expand) viewer.showModal();
+      else select(choices.indexOf(link));
+    });
+  }
+  previous.addEventListener('click', () => select(index-1));
+  next.addEventListener('click', () => select(index+1));
+  close.addEventListener('click', () => viewer.close());
+  viewer.addEventListener('close', () => setZoom(false));
+  zoom.addEventListener('click', () => setZoom(!area.classList.contains('zoomed')));
+  area.querySelector('img').addEventListener('click', event => {
+    const r = event.target.getBoundingClientRect();
+    setZoom(!area.classList.contains('zoomed'), (event.clientX-r.left)/r.width, (event.clientY-r.top)/r.height);
+  });
+  gallery.addEventListener('keydown', event => {
+    if (area.classList.contains('zoomed') || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    select(index + (event.key === 'ArrowLeft' ? -1 : 1));
+    if (!viewer.open) choices[index].focus({preventScroll:true});
+  });
+}

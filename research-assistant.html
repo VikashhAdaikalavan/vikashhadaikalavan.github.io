@@ -111,34 +111,33 @@
           </div>
         </div>
       </div>
-      <div class="case-banner"><div class="art assistant" aria-hidden="true"><svg preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" viewBox="0 -104 720 576" fill="none">
-  <defs>
-    <radialGradient id="pool"><stop stop-color="#267564"/><stop offset="1" stop-color="#112625"/></radialGradient>
-    <linearGradient id="glass" x2=".9" y2="1"><stop stop-color="#6dcfb5" stop-opacity=".64"/><stop offset="1" stop-color="#133f3d" stop-opacity=".86"/></linearGradient>
-    <linearGradient id="stroke"><stop stop-color="#4e9e91"/><stop offset=".5" stop-color="#bafede"/><stop offset="1" stop-color="#71b8ad"/></linearGradient>
-    <pattern id="grid" width="64" height="32" patternUnits="userSpaceOnUse"><path d="M0 0 64 32M0 32 64 0" stroke="#82e0ce" opacity=".13"/></pattern>
-    <g id="sheet">
-      <path d="m-163 1 138-69q9-4 18 0L166 18q9 5 0 9L28 96q-9 5-18 0L-163 10q-9-5 0-9Z" fill="#103934" stroke="#5a978b"/>
-      <path d="m-163 -5 138-69q9-4 18 0L166 12q9 5 0 9L28 90q-9 5-18 0L-163 4q-9-5 0-9Z" fill="url(#glass)" stroke="url(#stroke)" stroke-width="1.6"/>
-    </g>
-  </defs>
-  <path fill="url(#pool)" d="M0 -104h720v576H0z"/>
-  <path fill="url(#grid)" d="M0 -104h720v576H0z"/>
-  <g stroke="#88d7c1" stroke-dasharray="5 6" opacity=".7">
-    <path d="M0 53 630 368M0 220 440 0M115 368 720 65M265 0 720 227M188 97v145M530 116v135"/>
-  </g>
-  <g fill="#9ce5c8"><circle cx="118" cy="161" r="3"/><circle cx="584" cy="159.5" r="3"/><circle cx="539" cy="322" r="3"/><circle cx="167" cy="254.5" r="3"/></g>
-  <g transform="translate(360 133) scale(.84)">
-    <use class="lower" href="#sheet" y="104"/><use class="middle" href="#sheet" y="52"/>
-    <g class="upper"><use href="#sheet"/>
-    <g transform="matrix(.94 -.47 .94 .47 -140 -1)" stroke="#caffee" stroke-width="3">
-      <path d="M9 24h76M9 37h54" stroke-width="6"/>
-      <path d="M9 64h126M9 78h126M9 92h102M9 106h117M9 120h63" opacity=".72"/>
-      <path class="audio" pathLength="1" d="M11 148v10m7-16v22m7-30v36m7-25v16m7-27v38m7-46v54m7-42v30m7-38v46m7-33v20m7-27v34m7-43v52m7-45v38m7-27v18m7-22v24m7-31v38m7-31v24m7-19v14m7-13v12" stroke-linecap="round"/>
-      <path d="M113 15h19v20h-19z"/>
-    </g>
-  </g>
-</g></svg><div class="format-tags"><span>PDF</span><span>IMG</span><span>WAV</span></div></div></div>
+      <section class="screens" id="screenshots" aria-label="Research assistant screenshots">
+        <div class="screen-bar">
+          <div class="screen-choices" role="group" aria-label="Select a screenshot">
+            <a href="assets/research/research-and-sources.png" aria-current="true" data-alt="A research answer about glacier retreat with passages from a survey, satellite imagery and a field interview alongside it.">Answer and sources</a>
+            <a href="assets/research/source-library.png" data-alt="Source library with a file upload area, filters and six indexed research files.">Source library</a>
+            <a href="assets/research/dark-workspace.png" data-alt="Research chat in dark mode with options to type a question, record audio or attach an image.">Dark workspace</a>
+            <a href="assets/research/workspace.png" data-alt="Research chat in light mode showing the file list and suggested questions.">Light workspace</a>
+          </div>
+          <a class="enlarge" href="assets/research/research-and-sources.png" aria-haspopup="dialog">Expand <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></a>
+        </div>
+        <a class="screen-view" href="assets/research/research-and-sources.png" aria-haspopup="dialog">
+          <img src="assets/research/research-and-sources.png" width="2880" height="1800" alt="A research answer about glacier retreat with passages from a survey, satellite imagery and a field interview alongside it.">
+        </a>
+        <dialog class="viewer" aria-labelledby="screen-title">
+          <div class="viewer-bar">
+            <strong id="screen-title" aria-live="polite">Answer and sources</strong>
+            <button type="button" aria-label="Previous screenshot"><svg aria-hidden="true"><use href="#right"/></svg></button>
+            <button type="button" aria-label="Next screenshot"><svg aria-hidden="true"><use href="#right"/></svg></button>
+            <button type="button" aria-label="Zoom in" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="plus" d="M10 7v6"/></svg></button>
+            <a href="assets/research/research-and-sources.png" target="_blank" rel="noopener" aria-label="Open original image in a new tab" title="Open original image"><svg aria-hidden="true"><use href="#external"/></svg></a>
+            <button type="button" aria-label="Close screenshot" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+          </div>
+          <div class="zoom-area" tabindex="0" aria-label="Screenshot">
+            <img src="assets/research/research-and-sources.png" width="2880" height="1800" alt="Research chat and source passages">
+          </div>
+        </dialog>
+      </section>
       <section id="problem" class="chapter">
         <div>
           <p class="eyebrow">The problem</p>
@@ -168,9 +167,9 @@
           <p>Users can type a question, record it or attach an image. The chat retains context until the session ends, so a follow-up can refer to the same papers while bringing in evidence from a recording.</p>
           <div class="conversation">
             <span>Example search</span>
-            <p>What do these two papers agree on?</p>
+            <p>How did the glacier change between 2015 and 2025?</p>
             <div class="files"><b>PDF</b> <b>Image</b> <b>WAV</b></div>
-            <p>Does the recording mention any exceptions?</p>
+            <p>Does the field interview agree with the satellite images?</p>
             <span>Follow-up in the same chat</span>
           </div>
         </div>
