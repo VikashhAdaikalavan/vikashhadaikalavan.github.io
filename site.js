@@ -339,40 +339,7 @@ for (const dialog of document.querySelectorAll('dialog')) {
 const radius = document.querySelector('#radius');
 if (radius) {
   const demo = radius.closest('.alarm-demo');
-  const test = demo.querySelector('.trip-test');
-  const run = test.querySelector('button');
-  const remaining = test.querySelector('.remaining');
-  const status = test.querySelector('[role="status"]');
-  let frame;
-  function resetTrip() {
-    cancelAnimationFrame(frame);
-    demo.classList.remove('testing');
-    run.textContent = 'Test alarm';
-    remaining.textContent = status.textContent = '';
-  }
-  test.hidden = false;
-  run.addEventListener('click', () => {
-    if (demo.classList.contains('testing')) return resetTrip();
-    demo.classList.add('testing');
-    run.textContent = 'Stop test';
-    const start = performance.now();
-    const threshold = Number(radius.value);
-    function tick(now) {
-      const km = Math.max(threshold, 20 - (now-start)/260);
-      demo.style.setProperty('--remaining', km*5+'%');
-      if (motion.matches || km <= threshold) {
-        resetTrip();
-        status.textContent = 'Alarm at ' + threshold + ' km';
-        run.textContent = 'Test again';
-        return;
-      }
-      remaining.textContent = (Math.ceil(km*10)/10).toFixed(1) + ' km away';
-      frame = requestAnimationFrame(tick);
-    }
-    tick(start);
-  });
   const showRadius = () => {
-    resetTrip();
     demo.style.setProperty('--distance', radius.value * 5 + '%');
     demo.querySelector('output').textContent = radius.value + ' km';
     radius.setAttribute('aria-valuetext', radius.value + ' km before the stop');
@@ -562,9 +529,10 @@ if (gallery) {
   const [previous, next, zoom, close] = viewer.querySelectorAll('button');
   const guided = matchMedia('(prefers-reduced-motion:no-preference) and (min-height:530px)');
   const pin = gallery.querySelector('.demo-pin');
-  let index = 0, scrollIndex = -1;
+  let index = 0, scrollIndex = -1, lastFraction = 0;
 
-  const notes = preview.querySelectorAll('.trip-notes > span');
+  const distance = preview.querySelector('.distance');
+  let tripFrame, tripProgress = 0;
 
   // Playback never moves the page. Scroll boundaries and taps take precedence.
   const playback = gallery.querySelector('.playback');
@@ -572,19 +540,46 @@ if (gallery) {
   function schedule() {
     clearTimeout(timer);
     if (visible && !paused && !viewer.open && !document.hidden) {
-      timer = setTimeout(() => select(index+1), 4500);
+      timer = setTimeout(() => {
+        tripProgress = 0;
+        select(index+1);
+      }, distance && index ? 6200 : 4500);
     }
   }
   function setPaused(value) {
     paused = value;
     playback.textContent = paused ? 'Play' : 'Pause';
     gallery.classList.toggle('paused',paused);
+    if (distance && index) {
+      if (paused) cancelAnimationFrame(tripFrame);
+      else if (!gallery.classList.contains('arrived')) startTrip(true);
+    }
     schedule();
   }
   playback.addEventListener('click', () => setPaused(!paused));
   document.addEventListener('visibilitychange', schedule);
   motion.addEventListener('change', () => setPaused(motion.matches));
   setPaused(paused);
+
+
+  function startTrip(resume = false) {
+    cancelAnimationFrame(tripFrame);
+    gallery.classList.remove('arrived');
+    if (!index) return;
+    const elapsed = resume ? (11.4 - parseFloat(distance.textContent)) / 6.4 * 3400 : 0;
+    const start = performance.now() - elapsed;
+    function tick(now) {
+      const progress = motion.matches || paused ? 1 : Math.max(tripProgress, clamp((now-start-260)/3400));
+      distance.textContent = (11.4 - progress*6.4).toFixed(1) + ' km';
+      preview.style.setProperty('--train', (5 + 53*progress)+'%');
+      if (progress < 1) tripFrame = requestAnimationFrame(tick);
+      else {
+        gallery.classList.add('arrived');
+        preview.setAttribute('aria-label','Mysore Junction is 5 km away. Dismiss alarm and restart demo');
+      }
+    }
+    tick(performance.now());
+  }
 
   function setZoom(on, x = .5, y = .5) {
     area.classList.toggle('zoomed', on);
@@ -612,7 +607,7 @@ if (gallery) {
     viewer.querySelector('a').href = expand.href = choice.href;
     const action = index === choices.length-1 ? 'Restart demo' : 'Next step: ' + choices[index+1].textContent;
     preview.setAttribute('aria-label',choice.textContent + '. ' + action);
-    notes.forEach((note,j) => note.classList.toggle('showing',j === index));
+    if (distance) startTrip();
     const large = area.querySelector('img');
     large.alt = images[index].alt;
     large.src = choice.href;
@@ -622,11 +617,12 @@ if (gallery) {
   // The sticky element stays in place for one short scroll per screen.
   // Tapping a step moves to its matching position in the walkthrough.
   function jump(i) {
+    tripProgress = 0;
     select(i);
     if (gallery.classList.contains('guided') && !viewer.open) {
       const start = gallery.getBoundingClientRect().top - parseFloat(gallery.style.getPropertyValue('--pin'));
       const travel = gallery.offsetHeight - pin.offsetHeight;
-      scrollTo({top:scrollY + start + travel * (index/(choices.length-1)), behavior:'instant'});
+      scrollTo({top:scrollY + start + travel * (distance ? index*.4 : index/(choices.length-1)), behavior:'instant'});
       scrollIndex = index;
     }
   }
@@ -638,7 +634,7 @@ if (gallery) {
     gallery.classList.toggle('guided', fits);
     const top = fits ? headerHeight + Math.min(110, Math.max(8,(available-pin.offsetHeight)/2)) : headerHeight + 12;
     gallery.style.setProperty('--pin',top+'px');
-    gallery.style.setProperty('--run',Math.round(innerHeight * (.42 * (choices.length-1)))+'px');
+    gallery.style.setProperty('--run',Math.round(innerHeight * (distance ? .85 : .42 * (choices.length-1)))+'px');
     requestUpdate();
   }
   updateDemo = () => {
@@ -648,9 +644,13 @@ if (gallery) {
     if (travel < 1) return;
     const top = parseFloat(gallery.style.getPropertyValue('--pin'));
     const fraction = clamp((top-bounds.top)/travel);
+    const positionChanged = Math.abs(fraction-lastFraction) > .001;
+    lastFraction = fraction;
     if (bounds.bottom > 0 && bounds.top < innerHeight)
       gallery.style.setProperty('--travel', fraction.toFixed(3));
-    const position = Math.round(fraction * (choices.length-1));
+    // Let fast scrolling bring the train to the alarm boundary before the phone unpins.
+    if (distance && positionChanged) tripProgress = clamp((fraction-.4)/.5);
+    const position = distance ? Number(fraction >= .3) : Math.round(fraction * (choices.length-1));
     if (position !== scrollIndex) {
       scrollIndex = position;
       if (position !== index) select(position);
