@@ -1,3 +1,6 @@
+const copyrightYear = document.querySelector('.footer-info time');
+if (copyrightYear) copyrightYear.textContent = new Date().getFullYear();
+
 const menu = document.querySelector('.menu');
 const nav = document.querySelector('nav');
 const links = [...nav.querySelectorAll('a')];

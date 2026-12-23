@@ -22,7 +22,7 @@ svg { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-wi
 .skip:focus { position: fixed; z-index: 9; top: 1rem; left: 1rem; padding: .75rem; background: var(--bg); }
 .wrap { width: min(85%, 1180px); margin-inline: auto; }
 header { position: sticky; top: 0; z-index: 5; background: #0d1010eb; backdrop-filter: blur(18px); border-bottom: 1px solid var(--line); }
-.bar,.brand,nav,.resume,.actions,.socials,figcaption,.more,.ts-button,.email-row,footer,footer a { display: flex; align-items: center; }
+.bar,.brand,nav,.resume,.actions,.socials,figcaption,.more,.ts-button,.email-row,.footer-links,.footer-info,footer a { display: flex; align-items: center; }
 .bar { height: calc(var(--header) - 1px); gap: clamp(1.5rem, 3.8vw, 4rem); }
 .brand { font: bold 1.38rem var(--mono); letter-spacing: -.06em; gap: .55rem; margin-right: auto; }
 .brand svg { color: var(--green); stroke-width: 3.25; stroke-linecap: square; width: 1.34em; }
@@ -140,8 +140,16 @@ figcaption button { background:#0d1010b3; border-color:#475142; }
 .discover a { display:inline-flex; align-items:center; gap:.9rem; font: .9rem var(--mono); color: #c3ccc0; }
 .discover svg { color:var(--green); height:36px; width:23px; }
 .discover a:hover { color:var(--green); }
-footer { border-top: 1px solid var(--line); padding-block: 2rem; gap: 1.6rem; }
-footer a:last-child { margin-left: auto; }
+footer { border-top:1px solid var(--line); padding-block:1.6rem; }
+.footer-links { gap:1.6rem; flex-wrap:wrap; }
+.footer-links a:last-child { margin-left:auto; }
+.footer-info {
+  justify-content:space-between; gap:.5rem 1rem; flex-wrap:wrap;
+  margin-top:1.35rem; padding-top:1.35rem; border-top:1px solid var(--line);
+  color:var(--muted); font-size:.94rem;
+}
+.footer-info a { color:inherit; font-weight:400; overflow-wrap:anywhere; }
+.footer-info a:hover { color:var(--green); }
 .page-title { display:flex; align-items:center; justify-content:space-between; gap:1.2rem; flex-wrap:wrap; }
 h2,h3 { line-height:1.08; font-size:clamp(2rem,3.4vw,3.3rem); font-weight:600; letter-spacing:-.045em; }
 h2 span { color:var(--green); }
@@ -237,7 +245,7 @@ body:not(.index,.resume-page) main { background:radial-gradient(ellipse 60% 450p
 @media (max-width:62em) {
   .history { grid-template-columns:100%; gap:2.4rem; }
 }
-.reach { display:grid; align-items:center; grid-template-columns:58% 42%; min-height:calc(100svh - var(--header) - 100px); padding-block:70px; }
+.reach { display:grid; align-items:center; grid-template-columns:58% 42%; padding-block:70px; }
 .reach p { max-width:37ch; margin-block:1.8rem; }
 .reach>div { min-width:0; }
 .email-row { gap:.75rem; position:relative; }
@@ -289,7 +297,8 @@ body:not(.index,.resume-page) main { background:radial-gradient(ellipse 60% 450p
   figcaption { margin: 8px 0 0; gap: min(.95rem,3vw); font-size: min(.8rem,4vw); }
   h2 { font-size: clamp(1.48rem,6.4vw,2rem); }
   .more { font-size: .86rem; gap: .3rem; }
-  footer { font-size: .91rem; gap: 1rem; flex-wrap: wrap; }
+  .footer-links { font-size:.91rem; gap:1rem; }
+  .footer-info { flex-direction:column; align-items:flex-start; font-size:.89rem; }
   figcaption button { flex-shrink: 0; }
 }
 @media (max-width:370px) {
@@ -501,7 +510,8 @@ dialog form button { display:grid; place-items:center; width:36px; height:36px; 
 .ticker { top:8%; bottom:auto; justify-content:flex-start; padding-left:7%; }
 .ticker span { color:#ffdaa2; background:#301b0a91; border-color:#edbf7866; }
 .art.market svg { position:absolute; bottom:0; height:85%; }
-.blogs main { min-height:calc(100svh - var(--header) - 94px); }
+.blogs,.contact { display:grid; grid-template-rows:auto 1fr auto; min-height:100svh; }
+.contact main { display:grid; }
 @media (min-width:45.01em) and (max-width:58em) {
   .bar { gap:1.3rem; }
   nav { gap:1rem; font-size:.93rem; }
