@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/prompt.svg" type="image/svg+xml">
   <link rel="preload" href="assets/font/latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/font/font.css">
-  <link rel="stylesheet" href="style.css?v=walkthrough2">
+  <link rel="stylesheet" href="style.css?v=dual1">
   <script defer src="site.js?v=walkthrough2"></script>
 
 </head>
@@ -116,15 +116,44 @@
           <div class="demo-hint"><span>Simulation</span><button type="button" class="playback">Pause</button><span><span class="scroll-hint">Scroll or </span>tap to advance</span></div>
           <div class="screen-stage desk bullion">
             <button type="button" class="screen-view" aria-label="Next step">
-              <span class="laptop">
-              <span class="lid"><span class="display">
-                  <img class="showing" src="assets/aureus/console.webp" width="1440" height="900" alt="Aureus Terminal and its stock and commodity ticker.">
-                  <img aria-hidden="true" src="assets/aureus/markets.webp" width="1440" height="900" alt="Five stock charts beside the watchlist for gold, silver, platinum and palladium.">
-                  <img aria-hidden="true" src="assets/aureus/business.webp" width="1440" height="900" alt="A news feed filtered to business headlines.">
-                  <img aria-hidden="true" src="assets/aureus/summary.webp" width="1440" height="900" alt="The article summary and original lead with a link to the source.">
-                <span class="quote-strip" aria-hidden="true"></span><span class="quote-focus" aria-hidden="true"></span><span class="pointer" aria-hidden="true"></span></span></span>
-              <span class="base"></span>
-            </span>
+              <span class="trading-desk">
+                <span class="monitor main-screen">
+                  <span class="display">
+                    <img class="showing" src="assets/aureus/console.webp" width="1440" height="900" alt="Aureus Terminal and its stock and commodity ticker.">
+                    <img aria-hidden="true" src="assets/aureus/markets.webp" width="1440" height="900" alt="Five stock charts beside the watchlist for gold, silver, platinum and palladium.">
+                    <img aria-hidden="true" src="assets/aureus/business.webp" width="1440" height="900" alt="A news feed filtered to business headlines.">
+                    <img aria-hidden="true" src="assets/aureus/summary.webp" width="1440" height="900" alt="The article summary and original lead with a link to the source.">
+                    <span class="quote-strip" aria-hidden="true"></span>
+                    <span class="quote-focus" aria-hidden="true"></span>
+                    <span class="pointer" aria-hidden="true"></span>
+                  </span>
+                </span>
+                <span class="monitor watch-screen" aria-hidden="true">
+                  <span class="equities">
+                    <span class="stock-row">
+                      <span>AAPL</span><span>-0.14%</span>
+                      <svg viewBox="-1 0 102 40" fill="none" preserveAspectRatio="none">
+                        <path fill="currentColor" fill-opacity=".09" stroke="currentColor" stroke-opacity=".28" stroke-width="1.7" d="M0 15 11 13 22 29 33 35 44 30 55 16 66 5 77 5 88 17 100 23"/>
+                        <path class="trace" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" pathLength="1" d="M0 15 11 13 22 29 33 35 44 30 55 16 66 5 77 5 88 17 100 23"/>
+                      </svg>
+                    </span>
+                    <span class="stock-row">
+                      <span>AMZN</span><span>+1.19%</span>
+                      <svg viewBox="-1 0 102 40" fill="none" preserveAspectRatio="none">
+                        <path fill="currentColor" fill-opacity=".09" stroke="currentColor" stroke-opacity=".28" stroke-width="1.7" d="M0 31 11 35 22 31 33 25 44 15 55 10 66 11 77 14 88 14 100 5"/>
+                        <path class="trace" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" pathLength="1" d="M0 31 11 35 22 31 33 25 44 15 55 10 66 11 77 14 88 14 100 5"/>
+                      </svg>
+                    </span>
+                    <span class="stock-row">
+                      <span>GOOGL</span><span>-0.08%</span>
+                      <svg viewBox="-1 0 102 40" fill="none" preserveAspectRatio="none">
+                        <path fill="currentColor" fill-opacity=".09" stroke="currentColor" stroke-opacity=".28" stroke-width="1.7" d="M0 20 11 5 22 12 33 25 44 35 55 35 66 26 77 14 88 9 100 24"/>
+                        <path class="trace" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" pathLength="1" d="M0 20 11 5 22 12 33 25 44 35 55 35 66 26 77 14 88 9 100 24"/>
+                      </svg>
+                    </span>
+                  </span>
+                </span>
+              </span>
             </button>
           </div>
           <div class="demo-caption">

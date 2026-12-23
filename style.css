@@ -846,7 +846,7 @@ html:has(.reader) { scroll-padding-bottom:90px; }
   content:""; position:absolute; inset:5% -1%; z-index:-1; background:#efc0789e;
   clip-path:polygon(0 80%,9% 68%,12% 72%,21% 45%,34% 60%,55% 21%,68% 34%,76% 17%,83% 36%,92% 29%,96% 31%,100% 12%,100% 13%,96% 32%,92% 30%,83% 37%,76% 18%,68% 35%,55% 22%,34% 61%,21% 46%,12% 73%,9% 69%,0 81%);
 }
-/* Keep the sample gold quote readable outside the laptop at card size. */
+/* Aureus project preview and walkthrough */
 .art.bullion {
   background:radial-gradient(ellipse at 56% 56%,#aa6c2c 0%,#593510 37%,#231b12 66%,#121214 93%);
   box-shadow:inset 0 0 0 1px #feca740d;
@@ -854,17 +854,67 @@ html:has(.reader) { scroll-padding-bottom:90px; }
 .art.bullion::before { content:none; }
 .art.bullion svg { scale:1; }
 .bullion .market-depth { position:absolute; inset:0; opacity:.74; }
-.market-brand {
-  display:flex; position:absolute; top:6.8%; left:6%; align-items:center;
-  color:#fffaef; font-size:3.5cqw; line-height:1; text-transform:uppercase; font-weight:750; letter-spacing:.04em;
+/* Two independent displays on machined metal pedestals. */
+.trading-desk {
+  width:91%; position:relative; display:grid; grid-template-columns:69% 28%; gap:3%;
+  aspect-ratio:1.77; align-items:start; container-type:inline-size;
+  filter:drop-shadow(0 2cqw 2cqw #120c06a6);
 }
-.market-brand span { margin-left:.7em; color:#e9c894; font-weight:500; font-size:2.18cqw; letter-spacing:.11em; }
-.art .market-brand svg { width:4.6cqw; height:4.6cqw; margin-right:1.7cqw; }
-.panel .bullion .laptop {
-  width:88%; left:-3.1%; top:.6%;
-  transform:perspective(170cqw) rotateY(14deg) rotateX(7deg) rotateZ(-5deg);
+.screen-stage.bullion .screen-view { container-type:size; }
+.screen-stage .trading-desk { width:min(92cqw,154cqh); }
+.monitor {
+  display:block; position:relative; padding:.84cqw .84cqw 1.85cqw; border-radius:.83cqw;
+  background:linear-gradient(127deg,#474846,#161615 19%,#272622 83%,#151512);
+  box-shadow:inset 0 0 0 .18cqw #121211,0 0 0 .19cqw #a39a86,0 .45cqw 0 #0c0c0c;
+  transform-origin:bottom center; transition:transform .6s;
 }
-.market-cards { position:absolute; bottom:7.3%; right:5%; width:44%; display:grid; transition:transform .5s; }
+.monitor::before,.monitor::after { content:""; position:absolute; display:block; left:50%; translate:-50% 0; }
+.monitor::before {
+  top:calc(100% + .44cqw); width:8cqw; height:9cqw;
+  background:linear-gradient(#050505d9,#0000 92%),linear-gradient(90deg,#b8b3a5,#56534e 5%,#363633 86%,#66635c 96%,#b4ae9e);
+  clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);
+}
+.monitor::after {
+  width:26cqw; height:3cqw; top:calc(100% + 8.65cqw); border-radius:.4cqw;
+  clip-path:polygon(12% 0,88% 0,100% 67%,100% 100%,0 100%,0 67%);
+  background:linear-gradient(#77736c,#413f3d 61%,#a79e8e 65%,#373634 76%,#191919);
+}
+.main-screen { transform:perspective(200cqw) rotateY(6deg); }
+.main-screen .display { box-shadow:0 0 0 .2cqw #090909; }
+.main-screen .display::before {
+  content:""; position:absolute; inset:0; z-index:6; pointer-events:none;
+  background:linear-gradient(115deg,#fff1,transparent 31%);
+}
+.watch-screen { transform:perspective(90cqw) rotateY(-17deg); }
+.watch-screen::after { width:17cqw; }
+.watch-screen::before { width:5cqw; }
+.equities {
+  height:42.075cqw; display:grid; grid-template-rows:repeat(3,1fr); background:#0c0d11;
+  font:600 2.25cqw/1.15 var(--mono); padding:0 1.85cqw;
+}
+.stock-row {
+  display:grid; grid-template-columns:auto auto; gap:.6cqw; align-content:center;
+  color:#ff9478; text-align:right; border-bottom:1px solid #ffffff1a;
+}
+.stock-row:nth-child(2) { color:#61d9af; }
+.stock-row:last-child { border:0; }
+.stock-row span:first-child { color:#f8f4ec; text-align:left; }
+.watch-screen .stock-row svg { width:100%; height:7.5cqw; grid-column:1/-1; }
+@media(prefers-reduced-motion:no-preference) {
+  .panel:hover .main-screen { transform:perspective(200cqw) rotateY(1deg); }
+  .panel:hover .watch-screen { transform:perspective(90cqw) rotateY(-9deg); }
+  .terminal-demo .main-screen { transform:perspective(200cqw) rotateY(calc(7deg - 8deg * var(--travel))); }
+  .terminal-demo .watch-screen { transform:perspective(90cqw) rotateY(calc(-18deg + 9deg * var(--travel))); }
+  .playing .trace,.in-view:not(.paused) .trace { stroke-dasharray:1; animation:equity-trace 5s infinite; }
+  .stock-row:nth-child(2) .trace { animation-delay:-1.5s; }
+  .stock-row:last-child .trace { animation-delay:-3s; }
+}
+@keyframes equity-trace {
+  0% { stroke-dashoffset:1; }
+  50%,93% { stroke-dashoffset:0; opacity:1; }
+  100% { stroke-dashoffset:0; opacity:0; }
+}
+.market-cards { position:absolute; bottom:4.8%; right:4%; width:44%; display:grid; transition:transform .5s; }
 .metal-quote,.news-quote {
   display:grid; position:relative; grid-area:1/1; align-content:center; padding:2.45cqw 2.8cqw;
   background:linear-gradient(125deg,#24201c 0%,#141313 60%,#211b15);
@@ -883,7 +933,6 @@ html:has(.reader) { scroll-padding-bottom:90px; }
   .bullion.playing .metal-tick { animation:price-tick 4.5s infinite; }
   .bullion.playing .stock-candles { animation:depth-pan 14s ease-in-out alternate infinite; }
   .bullion.playing .depth-profile { transform-origin:bottom; animation:volumes 4s ease-in-out alternate infinite; }
-  .panel:hover .bullion .laptop { transform:perspective(170cqw) rotateY(4deg) rotateX(3deg) rotateZ(-2deg) scale(1.03); }
   .panel:hover .market-cards { transform:translate(-2%,-3%) scale(1.06); }
 }
 .news-quote { opacity:0; font-size:3.07cqw; font-weight:550; text-wrap:balance; }
@@ -893,7 +942,6 @@ html:has(.reader) { scroll-padding-bottom:90px; }
 @keyframes float-quote { 50% { translate:0 -1.2cqw; } }
 @keyframes price-trace { 0% { stroke-dashoffset:1; opacity:.3; } 42%,96% { stroke-dashoffset:0; opacity:1; } 100% { opacity:0; } }
 @keyframes price-tick { 0%,40%,100% { opacity:0; } 43%,74%,95% { opacity:1; } 60%,84% { opacity:.4; } }
-.bullion .laptop { filter:drop-shadow(0 1.7cqw 1.6cqw #190b00a6); }
 .quote-strip { display:none; position:absolute; z-index:3; inset:0 0 auto; height:5.3%; background:#09090d; }
 .quote-strip::before,.quote-strip::after {
   content:""; position:absolute; inset:0 auto 0 0; width:95cqw; background:url(assets/aureus/console.webp) -4.2cqw 0 / 100cqw auto no-repeat;
