@@ -9,8 +9,8 @@
   <link rel="icon" href="assets/prompt.svg" type="image/svg+xml">
   <link rel="preload" href="assets/font/latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/font/font.css">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="style.css?v=devices1">
+  <script defer src="site.js?v=devices1"></script>
 
 </head>
 <body id="top" class="study">
@@ -61,6 +61,7 @@
           <p>Jump to section</p>
           <ol>
             <li><a href="#overview" aria-current="location"><span>Overview</span><small>Project overview</small></a></li>
+            <li><a href="#screenshots"><span>Demo</span><small>Set a stop alarm</small></a></li>
             <li><a href="#problem"><span>Problem</span><small>Arrival times can change overnight.</small></a></li>
             <li><a href="#approach"><span>Approach</span><small>Distance determines when the alarm rings.</small></a></li>
             <li><a href="#solution"><span>Solution</span><small>Choosing a wake-up radius.</small></a></li>
@@ -111,10 +112,49 @@
           </div>
         </div>
       </div>
-      <div class="case-banner"><div class="art station" aria-hidden="true">
-            <img src="assets/stationping-active.png" alt="" width="1080" height="2400">
-            <img src="assets/stationping-home.png" alt="" width="1080" height="2400">
-          </div></div>
+      <section class="screens trip-demo" id="screenshots" aria-label="StationPing walkthrough">
+        <div class="demo-pin">
+          <div class="demo-hint"><span>Simulation</span><span><span class="scroll-hint">Scroll or </span>tap to advance</span></div>
+          <div class="screen-stage route-scene">
+            <button type="button" class="screen-view" aria-label="Next step">
+              <span class="trip-notes" aria-hidden="true">
+                <span><b>Before the trip</b>Choose a stop and set the alarm for 5 km before arrival.</span>
+                <span><b>On the way</b>Follow the distance to Mysore Junction as the train gets closer.</span>
+              </span>
+              <span class="handset"><span class="display">
+                  <img class="showing" src="assets/stationping-home.png" width="1080" height="2400" alt="StationPing destination search and a wake-up radius set to 5 km.">
+                  <img aria-hidden="true" src="assets/stationping-active.png" width="1080" height="2400" alt="A simulated journey to Mysore Junction with 11.4 km remaining and an alarm set for 5 km.">
+                <span class="setting" aria-hidden="true"><span>Mysore Jn</span><span>Start journey</span></span>
+                  <span class="tracking" aria-hidden="true">
+                    <span class="distance">11.4 km</span>
+                    <span class="route-progress"></span>
+                    <span class="alarm"><b>Time to wake up</b>Mysore Jn is 5 km away.<span>Dismiss</span></span>
+                  </span>
+                </span></span>
+            </button>
+          </div>
+          <div class="screen-bar">
+            <div class="screen-choices" role="group" aria-label="Select a demo step">
+              <a href="assets/stationping-home.png" aria-current="true">Set the alarm</a>
+              <a href="assets/stationping-active.png">Track the trip</a>
+            </div>
+            <a class="enlarge" aria-label="Expand screenshot" href="assets/stationping-home.png" aria-haspopup="dialog">Expand <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></a>
+          </div>
+        </div>
+        <dialog class="viewer" aria-labelledby="screen-title">
+          <div class="viewer-bar">
+            <strong id="screen-title" aria-live="polite">Set the alarm</strong>
+            <button type="button" aria-label="Previous screenshot"><svg aria-hidden="true"><use href="#right"/></svg></button>
+            <button type="button" aria-label="Next screenshot"><svg aria-hidden="true"><use href="#right"/></svg></button>
+            <button type="button" aria-label="Zoom in" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="plus" d="M10 7v6"/></svg></button>
+            <a href="assets/stationping-home.png" target="_blank" rel="noopener" aria-label="Open original image in a new tab" title="Open original image"><svg aria-hidden="true"><use href="#external"/></svg></a>
+            <button type="button" aria-label="Close screenshot" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+          </div>
+          <div class="zoom-area" tabindex="0" aria-label="Screenshot">
+            <img src="assets/stationping-home.png" width="1080" height="2400" alt="StationPing destination search and a wake-up radius set to 5 km.">
+          </div>
+        </dialog>
+      </section>
       <section id="problem" class="chapter">
         <div>
           <p class="eyebrow">The problem</p>

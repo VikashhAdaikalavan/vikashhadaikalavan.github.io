@@ -184,12 +184,13 @@ if (reader) {
   previousSection.addEventListener('click', () => sectionLinks[active-1]?.click());
   nextSection.addEventListener('click', () => sectionLinks[active+1]?.click());
 }
-let active, pending = false;
+let active, updateDemo, pending = false;
 
 // Measure untransformed containers, then update the artwork in one frame.
 function updateScene() {
   pending = false;
   const h = window.innerHeight;
+  updateDemo?.();
   const still = motion.matches;
   if (sections.length) {
     const marker = document.querySelector('header').offsetHeight;
@@ -420,11 +421,35 @@ const gallery = document.querySelector('.screens');
 if (gallery) {
   const choices = [...gallery.querySelectorAll('.screen-choices a')];
   const preview = gallery.querySelector('.screen-view');
+  const images = [...preview.querySelectorAll('img')];
   const expand = gallery.querySelector('.enlarge');
   const viewer = gallery.querySelector('.viewer');
   const area = viewer.querySelector('.zoom-area');
   const [previous, next, zoom, close] = viewer.querySelectorAll('button');
-  let index = 0;
+  const guided = matchMedia('(prefers-reduced-motion:no-preference) and (min-height:530px)');
+  const pin = gallery.querySelector('.demo-pin');
+  let index = 0, scrollIndex = -1;
+
+  const distance = preview.querySelector('.distance');
+  let tripFrame, tripProgress = 0;
+
+  function startTrip() {
+    cancelAnimationFrame(tripFrame);
+    gallery.classList.remove('arrived');
+    if (!index) return;
+    const start = performance.now();
+    function tick(now) {
+      const progress = motion.matches ? 1 : Math.max(tripProgress, clamp((now-start-260)/3400));
+      distance.textContent = (11.4 - progress*6.4).toFixed(1) + ' km';
+      preview.style.setProperty('--train', (5 + 53*progress)+'%');
+      if (progress < 1) tripFrame = requestAnimationFrame(tick);
+      else {
+        gallery.classList.add('arrived');
+        preview.setAttribute('aria-label','Mysore Junction is 5 km away. Dismiss alarm and restart demo');
+      }
+    }
+    tick(start);
+  }
 
   function setZoom(on, x = .5, y = .5) {
     area.classList.toggle('zoomed', on);
@@ -436,27 +461,84 @@ if (gallery) {
       area.focus({preventScroll:true});
     }
   }
+
   function select(i) {
     index = (i + choices.length) % choices.length;
     const choice = choices[index];
-    choices.forEach(a => {
-      if (a === choice) a.setAttribute('aria-current','true');
+    gallery.dataset.slide = index;
+    choices.forEach((a,j) => {
+      if (j === index) a.setAttribute('aria-current','true');
       else a.removeAttribute('aria-current');
+      images[j].classList.toggle('showing', j === index);
+      images[j].setAttribute('aria-hidden', String(j !== index));
     });
     viewer.querySelector('strong').textContent = choice.textContent;
-    viewer.querySelector('a').href = preview.href = expand.href = choice.href;
-    for (const img of gallery.querySelectorAll('img')) {
-      img.alt = choice.dataset.alt;
-      img.src = choice.href;
-    }
+    viewer.querySelector('a').href = expand.href = choice.href;
+    const action = index === choices.length-1 ? 'Restart demo' : 'Next step: ' + choices[index+1].textContent;
+    preview.setAttribute('aria-label',choice.textContent + '. ' + action);
+    if (distance) startTrip();
+    const large = area.querySelector('img');
+    large.alt = images[index].alt;
+    large.src = choice.href;
     setZoom(false);
   }
+
+  // The sticky element stays in place for one short scroll per screen.
+  // Tapping a step moves to its matching position in the walkthrough.
+  function jump(i) {
+    tripProgress = 0;
+    select(i);
+    if (gallery.classList.contains('guided') && !viewer.open) {
+      const start = gallery.getBoundingClientRect().top - parseFloat(gallery.style.getPropertyValue('--pin'));
+      const travel = gallery.offsetHeight - pin.offsetHeight;
+      scrollTo({top:scrollY + start + travel * (distance ? index*.4 : index/(choices.length-1)), behavior:'instant'});
+      scrollIndex = index;
+    }
+  }
+
+  function measureDemo() {
+    const headerHeight = document.querySelector('header').offsetHeight;
+    const available = innerHeight - headerHeight - 95;
+    const fits = guided.matches && pin.offsetHeight <= available + 15;
+    gallery.classList.toggle('guided', fits);
+    const top = fits ? headerHeight + Math.min(110, Math.max(8,(available-pin.offsetHeight)/2)) : headerHeight + 12;
+    gallery.style.setProperty('--pin',top+'px');
+    gallery.style.setProperty('--run',Math.round(innerHeight * (distance ? .85 : .42 * (choices.length-1)))+'px');
+    requestUpdate();
+  }
+  updateDemo = () => {
+    if (!gallery.classList.contains('guided') || viewer.open) return;
+    const bounds = gallery.getBoundingClientRect();
+    const travel = bounds.height - pin.offsetHeight;
+    if (travel < 1) return;
+    const top = parseFloat(gallery.style.getPropertyValue('--pin'));
+    const fraction = clamp((top-bounds.top)/travel);
+    if (bounds.bottom > 0 && bounds.top < innerHeight)
+      gallery.style.setProperty('--travel', fraction.toFixed(3));
+    // Let fast scrolling bring the train to the alarm boundary before the phone unpins.
+    if (distance) tripProgress = clamp((fraction-.4)/.5);
+    const position = distance ? Number(fraction >= .3) : Math.round(fraction * (choices.length-1));
+    if (position !== scrollIndex) {
+      scrollIndex = position;
+      if (position !== index) select(position);
+    }
+  };
+  select(0);
+  new IntersectionObserver(([entry]) => {
+    gallery.classList.toggle('in-view',entry.isIntersecting);
+  }, {threshold:.35}).observe(pin);
+  new ResizeObserver(measureDemo).observe(pin);
+  guided.addEventListener('change',measureDemo);
+  window.addEventListener('resize',measureDemo);
+  measureDemo();
+
+  preview.addEventListener('click', () => jump(index+1));
   for (const link of gallery.querySelectorAll('a:not([target])')) {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
       event.preventDefault();
-      if (link === preview || link === expand) viewer.showModal();
-      else select(choices.indexOf(link));
+      if (link === expand) viewer.showModal();
+      else jump(choices.indexOf(link));
     });
   }
   previous.addEventListener('click', () => select(index-1));
@@ -471,7 +553,7 @@ if (gallery) {
   gallery.addEventListener('keydown', event => {
     if (area.classList.contains('zoomed') || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
     event.preventDefault();
-    select(index + (event.key === 'ArrowLeft' ? -1 : 1));
+    jump(index + (event.key === 'ArrowLeft' ? -1 : 1));
     if (!viewer.open) choices[index].focus({preventScroll:true});
   });
 }

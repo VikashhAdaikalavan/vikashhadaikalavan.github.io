@@ -9,8 +9,8 @@
   <link rel="icon" href="assets/prompt.svg" type="image/svg+xml">
   <link rel="preload" href="assets/font/latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/font/font.css">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="style.css?v=devices1">
+  <script defer src="site.js?v=devices1"></script>
 
 </head>
 <body id="top" class="study">
@@ -61,6 +61,7 @@
           <p>Jump to section</p>
           <ol>
             <li><a href="#overview" aria-current="location"><span>Overview</span><small>Project overview</small></a></li>
+            <li><a href="#screenshots"><span>Demo</span><small>Explore the research workspace</small></a></li>
             <li><a href="#problem"><span>Problem</span><small>One question can span several files.</small></a></li>
             <li><a href="#approach"><span>Approach</span><small>Finding the evidence first.</small></a></li>
             <li><a href="#solution"><span>Solution</span><small>Follow-up questions across formats.</small></a></li>
@@ -111,30 +112,49 @@
           </div>
         </div>
       </div>
-      <section class="screens" id="screenshots" aria-label="Research assistant screenshots">
-        <div class="screen-bar">
-          <div class="screen-choices" role="group" aria-label="Select a screenshot">
-            <a href="assets/research/research-and-sources.png" aria-current="true" data-alt="A research answer about glacier retreat with passages from a survey, satellite imagery and a field interview alongside it.">Answer and sources</a>
-            <a href="assets/research/source-library.png" data-alt="Source library with a file upload area, filters and six indexed research files.">Source library</a>
-            <a href="assets/research/dark-workspace.png" data-alt="Research chat in dark mode with options to type a question, record audio or attach an image.">Dark workspace</a>
-            <a href="assets/research/workspace.png" data-alt="Research chat in light mode showing the file list and suggested questions.">Light workspace</a>
+      <section class="screens research-demo" id="screenshots" aria-label="Research assistant walkthrough">
+        <div class="demo-pin">
+          <div class="demo-hint"><span>Simulation</span><span><span class="scroll-hint">Scroll or </span>tap to advance</span></div>
+          <div class="screen-stage desk">
+            <button type="button" class="screen-view" aria-label="Next step">
+              <span class="laptop">
+              <span class="lid"><span class="display">
+                  <img class="showing" src="assets/research/dark-workspace.png" width="2880" height="1800" alt="The research workspace in dark mode, with the local file list and chat controls.">
+                  <img aria-hidden="true" src="assets/research/source-library.png" width="2880" height="1800" alt="Source library with a file upload area, filters and six indexed research files.">
+                  <img aria-hidden="true" src="assets/research/workspace.png" width="2880" height="1800" alt="Research chat in light mode with options to type, speak or attach an image.">
+                  <img aria-hidden="true" src="assets/research/research-and-sources.png" width="2880" height="1800" alt="A research answer about glacier retreat with passages from a survey, satellite imagery and a field interview alongside it.">
+                <span class="query" aria-hidden="true"><span>How did the glacier change between 2015 and 2025?</span></span><span class="pointer" aria-hidden="true"></span></span></span>
+              <span class="base"></span>
+            </span>
+            </button>
           </div>
-          <a class="enlarge" href="assets/research/research-and-sources.png" aria-haspopup="dialog">Expand <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></a>
+          <div class="demo-caption" aria-live="polite">
+            <p>One offline workspace for PDFs, images and audio.</p>
+            <p>The library holds six files, including a survey, a map and a recorded interview.</p>
+            <p>How did the glacier change between 2015 and 2025?</p>
+            <p>The glacier retreated 180 metres. The answer links back to the survey and the field interview.</p>
+          </div>
+          <div class="screen-bar">
+            <div class="screen-choices" role="group" aria-label="Select a demo step">
+              <a href="assets/research/dark-workspace.png" aria-current="true">Workspace</a>
+              <a href="assets/research/source-library.png">Source library</a>
+              <a href="assets/research/workspace.png">Ask a question</a>
+              <a href="assets/research/research-and-sources.png">Answer and sources</a>
+            </div>
+            <a class="enlarge" aria-label="Expand screenshot" href="assets/research/dark-workspace.png" aria-haspopup="dialog">Expand <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></a>
+          </div>
         </div>
-        <a class="screen-view" href="assets/research/research-and-sources.png" aria-haspopup="dialog">
-          <img src="assets/research/research-and-sources.png" width="2880" height="1800" alt="A research answer about glacier retreat with passages from a survey, satellite imagery and a field interview alongside it.">
-        </a>
         <dialog class="viewer" aria-labelledby="screen-title">
           <div class="viewer-bar">
-            <strong id="screen-title" aria-live="polite">Answer and sources</strong>
+            <strong id="screen-title" aria-live="polite">Workspace</strong>
             <button type="button" aria-label="Previous screenshot"><svg aria-hidden="true"><use href="#right"/></svg></button>
             <button type="button" aria-label="Next screenshot"><svg aria-hidden="true"><use href="#right"/></svg></button>
             <button type="button" aria-label="Zoom in" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="plus" d="M10 7v6"/></svg></button>
-            <a href="assets/research/research-and-sources.png" target="_blank" rel="noopener" aria-label="Open original image in a new tab" title="Open original image"><svg aria-hidden="true"><use href="#external"/></svg></a>
+            <a href="assets/research/dark-workspace.png" target="_blank" rel="noopener" aria-label="Open original image in a new tab" title="Open original image"><svg aria-hidden="true"><use href="#external"/></svg></a>
             <button type="button" aria-label="Close screenshot" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
           </div>
           <div class="zoom-area" tabindex="0" aria-label="Screenshot">
-            <img src="assets/research/research-and-sources.png" width="2880" height="1800" alt="Research chat and source passages">
+            <img src="assets/research/dark-workspace.png" width="2880" height="1800" alt="The research workspace in dark mode, with the local file list and chat controls.">
           </div>
         </dialog>
       </section>
